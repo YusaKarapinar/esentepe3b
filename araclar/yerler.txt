@@ -1,0 +1,77 @@
+# kısa-ad | x y (uydu pikseli) | tür | ad | açıklama | arama kelimeleri | eski (yalnız 2018 planında geçen bilgi)
+bilgisayar|325 765|fakulte|Bilgisayar ve Bilişim Bilimleri Fakültesi|Haşim Gürdamar Bloğu|bbf yazılım bilişim sistemleri|
+m1|679 745|fakulte|M1 Blok|Mühendislik Fakültesi|dekanlık gıda jeofizik|
+m2|732 769|fakulte|M2 Blok|Mühendislik Fakültesi|çevre mühendisliği|
+m3|708 806|fakulte|M3 Blok|Mühendislik Fakültesi derslikleri||
+m4|686 829|fakulte|M4 Blok|Mühendislik Fakültesi derslikleri|gıda laboratuvarı|
+m5|621 886|fakulte|M5 Blok|Mühendislik Fakültesi, kongre merkezine bitişik|endüstri mühendisliği|
+m6|564 851|fakulte|M6 Blok|Mühendislik Fakültesi, kongre merkezine bitişik|elektrik elektronik mühendisliği|
+m7|424 800|fakulte|M7 Blok|Mühendislik Fakültesi|makine metalurji malzeme mühendisliği|
+m8|468 755|fakulte|M8 Blok|Mühendislik Fakültesi|inşaat mühendisliği|
+hukuk|1140 899|fakulte|Hukuk Fakültesi|||
+isletme|1040 894|fakulte|İşletme Fakültesi A Blok|||
+isletme-dekanlik|1000 874|fakulte|İşletme Fakültesi Dekanlığı|||
+siyasal-s1|1094 908|fakulte|Siyasal Bilgiler Fakültesi S1|S1 Blok|iktisat maliye çeko kamu uluslararası ilişkiler|
+siyasal-s2|1115 874|fakulte|Siyasal Bilgiler Fakültesi S2|S2 Blok|iktisat maliye çeko kamu uluslararası ilişkiler|
+fen-dekanlik|545 527|fakulte|Fen Fakültesi Dekanlığı||fen edebiyat|
+fen-a|493 528|fakulte|Fen Fakültesi A Blok||fen edebiyat fizik kimya biyoloji|
+fen-b|597 523|fakulte|Fen Fakültesi B Blok||fen edebiyat matematik coğrafya|
+insan-a|972 619|fakulte|İnsan ve Toplum Bilimleri A Blok||fen edebiyat tarih sosyoloji felsefe|
+insan-b|1108 617|fakulte|İnsan ve Toplum Bilimleri B Blok||fen edebiyat türk dili alman çeviribilim sosyal hizmet|
+iletisim|744 781|fakulte|İletişim Fakültesi|M2 Blok ile aynı binada||
+ilahiyat|233 650|fakulte|İlahiyat Fakültesi|||
+sanat-a|1028 1015|fakulte|Sanat Tasarım ve Mimarlık A Blok|Sanat Tasarım ve Mimarlık Fakültesi|stmf güzel sanatlar|
+sanat-b|1058 1013|fakulte|Sanat Tasarım ve Mimarlık B Blok|Sanat Tasarım ve Mimarlık Fakültesi|stmf güzel sanatlar|
+saglik|1086 1012|fakulte|Sağlık Bilimleri Fakültesi B Blok||hemşirelik ebelik|
+konservatuvar|861 1154|fakulte|Devlet Konservatuvarı||müzik|
+t1|803 954|subu|T1 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi makine metalurji|
+t2|852 1023|subu|T2 Blok, SUBÜ Rektörlüğü|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi inşaat|
+t3|782 983|subu|T3 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi laboratuvar|
+t4|942 1015|subu|T4 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi elektrik mekatronik|
+spor-bilimleri|1180 660|subu|Spor Bilimleri Fakültesi|Sakarya Uygulamalı Bilimler Üniversitesi|besyo|
+kutuphane|794 827|ortak|Merkez Kütüphane|Kırmızı çatılı bina|süleyman demirel kütüphanesi|
+kutuphane-ek|807 798|ortak|Kütüphane Ek Bina|||
+kongre|606 838|ortak|Kültür ve Kongre Merkezi||kkm konferans salonu|
+cami|938 576|ortak|Kampüs Camii|||
+durak|567 945|ortak|Otobüs ve dolmuş durakları||otobüs minibüs|
+rektorluk|853 896|idari|Rektörlük|||
+ogrenci-isleri|1040 688|idari|Öğrenci İşleri||kayıt transkript belge|
+ogrenci-dekanligi|723 910|idari|Öğrenci Dekanlığı|Bilgisayar Araştırma Merkezi de bu binada|baum uzem|
+erasmus|795 690|idari|SAÜSEM ve Uluslararası Ofis|Sürekli eğitim ve Erasmus+ işleri|erasmus değişim|
+osym|876 723|idari|ÖSYM Kampüs Bürosu|||
+mediko|1055 627|idari|Mediko|Sağlık merkezi|doktor revir|
+yapi-isleri|1112 969|idari|Yapı İşleri|||
+yemekhane|668 567|yeme|Öğrenci Yemekhanesi|||
+kafeterya|667 595|yeme|Merkez Kafeterya|||
+carsi|806 577|yeme|Kampüs Çarşı||banka atm ptt lumo coffee|
+personel-yemekhanesi|470 630|yeme|Personel Yemekhanesi|Preklinik Laboratuvarı da bu binada||
+kantin-muhendislik|715 828|yeme|Mühendislik Kantini|||
+kantin-enstitu|934 655|yeme|Enstitü Kantini||merkez|
+kantin-isletme|1040 924|yeme|İşletme Kantini|||
+kantin-fen|546 517|yeme|Fen Edebiyat Kantini|||
+kantin-teknoloji|781 955|yeme|Teknoloji Kantini|||
+kantin-m8|414 716|yeme|M8 Kantini|||
+kantin-ilahiyat|258 706|yeme|İlahiyat Kantini|||
+sakli-bahce|448 969|yeme|Saklı Bahçe|||
+yabanci-diller|982 691|enstitu|Yabancı Diller Yüksekokulu||ydyo hazırlık ingilizce|
+fen-bilimleri|968 688|enstitu|Fen Bilimleri Enstitüsü||yüksek lisans doktora|
+sosyal-bilimler|954 681|enstitu|Sosyal Bilimler Enstitüsü||yüksek lisans doktora|
+saglik-bilimleri-enstitu|941 673|enstitu|Sağlık Bilimleri Enstitüsü||yüksek lisans doktora|
+ortadogu|1104 1271|enstitu|Ortadoğu Enstitüsü|||
+bilgisayar-lab|1105 576|enstitu|Merkezi Bilgisayar Laboratuvarları|||
+isefam|611 593|enstitu|İSEFAM|İslam Ekonomisi ve Finansı Merkezi|kampüs hotel otel|
+teknokent-a|1300 855|enstitu|Teknokent A|||
+teknokent-b|1303 890|enstitu|Teknokent B|||
+sargem|290 610|enstitu|SARGEM|Ar-Ge uygulama merkezi||eski
+kulucka|1168 1206|enstitu|Teknokent Kuluçka Merkezi|||eski
+stadyum|1268 553|spor|Stadyum||açık spor sahası koşu pisti|
+spor-salonu|1165 566|spor|Kapalı Spor Salonu|||
+hali-saha|530 730|spor|Halı Saha A||futbol|
+hali-saha-b|544 792|spor|Halı Saha B||futbol|
+tenis|500 692|spor|Tenis Kortları|||
+basketbol|555 688|spor|Basketbol Sahası|||
+voleybol|527 669|spor|Voleybol Sahası|||
+yurtlar|1082 1175|yurt|Yurtlar|||eski
+kyk|1213 1324|yurt|KYK Erkek Öğrenci Yurdu|Yeri yaklaşık||eski
+sabahattin-zaim|1273 1375|yurt|Sabahattin Zaim Öğrenci Yurdu|||
+golbasi|1025 1432|yurt|Özel Gölbaşı Erkek Öğrenci Yurdu|||

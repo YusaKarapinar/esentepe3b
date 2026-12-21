@@ -1,0 +1,15 @@
+# Esentepe 3B
+
+Sakarya Üniversitesi Esentepe kampüsünün telefonda çalışan 3B haritası. Bina, fakülte ve derslik kodu arar, gerçek saate göre gündüz ya da gece görünür. Bağımsız öğrenci projesidir, üniversitenin resmi sitesi değildir.
+
+- Sunucu yok. Yerelde denemek için: `python3 -m http.server` ve `http://localhost:8000`
+- Bina adı düzeltmek: `araclar/yerler.txt`, sonra `python araclar/uret.py <maket klasörü>`
+- Bir yere link: `?yer=m3`. Işık: `?isik=gunduz` ya da `?isik=gece`
+- `maket/` içindeki dosya 3B yazıcı içindir (20 cm, Bambu Lab P1S). Henüz basılıp denenmedi.
+
+## Kaynaklar
+
+- Harita verisi © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL. `veri.json` ve `kampus.bin` bu veriden türetildi ve ODbL ile paylaşılır.
+- Yükseklik: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018.
+- Ağaç yerleri: Esri World Imagery. Bina adları: SAÜ SABİS mekân listesi ve 2018 yerleşim planı.
+- three.js (MIT), Open Sans (yazı tipi).

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Esentepe 3B</title>
+<meta name="description" content="Sakarya Üniversitesi Esentepe kampüsünü 3B gez, fakülteni ve dersliğini bul.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dfe6e4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Esentepe 3B">
+<meta property="og:description" content="Kampüsü 3B gez, fakülteni ve dersliğini bul.">
+<meta property="og:url" content="https://yusakarapinar.github.io/esentepe3b/">
+<meta property="og:image" content="https://yusakarapinar.github.io/esentepe3b/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge.png">
+<link rel="preload" href="yazi/opensans-semibold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="kampus.bin.gz" as="fetch" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="tur">
+<canvas id="sahne" aria-label="Esentepe kampüsünün 3B maketi"></canvas>
+<div id="etiketler" aria-hidden="true"></div>
+
+<div id="acilis"><h1>Esentepe 3B</h1><p id="durum">Kampüs hazırlanıyor</p><button id="gec" type="button" hidden>Turu geç</button></div>
+
+<search id="bul">
+  <div id="kutu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <input id="ara" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bina ya da derslik kodu ara" aria-label="Bina ya da derslik kodu ara" aria-controls="sonuc" aria-expanded="false">
+    <button id="kapat" type="button" aria-label="Listeyi kapat" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="sonuc" hidden></div>
+</search>
+
+<section id="kart" aria-live="polite" hidden>
+  <button id="kartkapat" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <p id="ktur"></p><h2 id="kad"></h2><p id="kac"></p><p id="keski" hidden>Bu bilgi 2018 planından, değişmiş olabilir.</p>
+  <div id="kdugme"><a id="kharita" target="_blank" rel="noopener">Haritada aç</a><button id="kpaylas" type="button">Linkini paylaş</button></div>
+</section>
+
+<div id="araclar">
+  <button id="tema" type="button"></button>
+  <button id="konum" type="button" aria-pressed="false" aria-label="Konumumu göster" title="Konumumu göster"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <button id="genel" type="button" aria-label="Tüm kampüsü göster" title="Tüm kampüsü göster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<button id="hakkindaac" type="button">Hakkında</button>
+<p id="bildirim" role="status"></p>
+
+<dialog id="hakkinda" aria-labelledby="hb">
+  <h2 id="hb">Esentepe 3B</h2>
+  <p>Sakarya Üniversitesi Esentepe kampüsünün 3B haritası. Yuşa Karapınar yaptı. Bağımsız bir öğrenci projesidir, üniversitenin resmi sitesi değildir.</p>
+  <p>Arazi gerçek ölçüsünde. Binalar daha iyi görünsün diye biraz yüksek çizildi, çoğunun yüksekliği tahmindir. Ağaçlar uydu görüntüsüne göre yerleştirildi.</p>
+  <p>Konumun yalnız sen düğmeye basınca kullanılır, telefonundan dışarı çıkmaz.</p>
+  <ul>
+    <li><a href="https://www.instagram.com/yusakarapinar/" target="_blank" rel="noopener">Yanlış mı var? Instagram'dan yaz</a></li>
+    <li><a href="maket/esentepe3b-maket.3mf" download>3B yazıcıda bas</a> <span>20 cm, Bambu Lab P1S için, 5,9 MB. Henüz basılıp denenmedi.</span></li>
+  </ul>
+  <p class="kucuk">Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıcıları</a> (ODbL). Yükseklik: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018, Avrupa Birliği ve ESA tarafından COPERNICUS kapsamında sağlanmıştır. Ağaç yerleri: Esri World Imagery. Bina adları: SAÜ SABİS mekân listesi ve 2018 yerleşim planı. 3B: three.js.</p>
+  <button id="hakkindakapat" type="button">Kapat</button>
+</dialog>
+<noscript><p id="jsyok">Bu harita için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script src="three.min.js" defer></script>
+<script src="uygulama.js" defer></script>
+</body>
+</html>
