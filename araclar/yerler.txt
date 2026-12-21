@@ -34,45 +34,44 @@ kutuphane-ek|807 798|ortak|Kütüphane Ek Bina|||
 kongre|606 838|ortak|Kültür ve Kongre Merkezi||kkm konferans salonu|
 cami|938 576|ortak|Kampüs Camii|||
 kampus-hotel|612 585|ortak|Kampüs Hotel||otel konaklama|
-durak|567 945|ortak|Otobüs ve dolmuş durakları||otobüs minibüs|
+durak|567 945|ulasim|Otobüs ve dolmuş durakları||otobüs minibüs|
 rektorluk|853 896|idari|Rektörlük|||
 ogrenci-isleri|1040 688|idari|Öğrenci İşleri||kayıt transkript belge|
 ogrenci-dekanligi|723 910|idari|Öğrenci Dekanlığı|Bilgisayar Araştırma Merkezi de bu binada|baum uzem|
 erasmus|795 690|idari|SAÜSEM ve Uluslararası Ofis|Sürekli eğitim ve Erasmus+ işleri|erasmus değişim|
-osym|867 730|idari|ÖSYM Kampüs Bürosu|Taş Kafe'nin yanında||
 basimevi|1100 577|idari|Rektörlük Basımevi|||
 isitma|629 731|idari|Isıtma Merkezi|||
+tas-kafe|880 721|yeme|Taş Kafe|Kahve Keyfi|kahve kafe|
+osym|867 730|idari|ÖSYM Kampüs Bürosu|Taş Kafe'nin yanında||
 mediko|1055 627|idari|Mediko|Sağlık merkezi|doktor revir|
 yapi-isleri|1112 969|idari|Yapı İşleri|||
-tas-kafe|877 722|yeme|Taş Kafe||kahve kafe|
+ahsap-kafe|805 744|yeme|Ahşap Kafe||kahve|
+tramvay|824 748|ortak|SAÜ Tramvay|Tuğlalı yolun üstündeki nostaljik tramvay|tramway|
+personel-lokali|963 758|yeme|SAÜ Personel Lokali|||
 lumo|788 566|yeme|Lumo Coffee|Kampüs Çarşı'da|kahve kafe|
 merkez-kantin|782 777|yeme|Merkez Kantin|Kütüphanenin yanında||
 yemekhane|668 567|yeme|Öğrenci Yemekhanesi|||
 kafeterya|667 595|yeme|Merkez Kafeterya|||
-carsi|812 590|yeme|Kampüs Çarşı||banka atm ptt|
+carsi|812 590|ortak|Kampüs Çarşı||banka atm ptt|
 personel-yemekhanesi|470 630|yeme|Personel Yemekhanesi|Preklinik Laboratuvarı da bu binada||
 kantin-muhendislik|715 828|yeme|Mühendislik Kantini|||
 genc-ofis|911 642|ortak|Genç Ofis|||
-kantin-enstitu|934 655|yeme|Enstitü Kantini||merkez|
+hazirlik-kafe|934 655|yeme|Hazırlık Kafe|Enstitü Kantini|kahve hazırlık|
 kantin-isletme|1040 924|yeme|İşletme Kantini|||
 kantin-fen|546 517|yeme|Fen Edebiyat Kantini|||
 kantin-teknoloji|781 955|yeme|Teknoloji Kantini|||
 kantin-m8|414 716|yeme|M8 Kantini|||
 kantin-ilahiyat|258 706|yeme|İlahiyat Kantini|||
-sakli-bahce|448 969|yeme|Saklı Bahçe|||
 yabanci-diller|982 691|enstitu|Yabancı Diller Yüksekokulu||ydyo hazırlık ingilizce|
 fen-bilimleri|968 688|enstitu|Fen Bilimleri Enstitüsü||yüksek lisans doktora|
 sosyal-bilimler|954 681|enstitu|Sosyal Bilimler Enstitüsü||yüksek lisans doktora|
 saglik-bilimleri-enstitu|941 673|enstitu|Sağlık Bilimleri Enstitüsü||yüksek lisans doktora|
-ortadogu|1104 1271|enstitu|Ortadoğu Enstitüsü|||
 bilgisayar-lab|1107 574|enstitu|Merkezi Bilgisayar Laboratuvarları|||
 isefam|609 600|enstitu|İSEFAM|İslam Ekonomisi ve Finansı Merkezi||
 termal-sprey|202 512|enstitu|Termal Sprey Laboratuvarı|||
-malzeme-lab|236 492|enstitu|Malzeme Yüzey Teknolojileri Laboratuvarı|||
 diaspora|1047 1267|enstitu|Diaspora Araştırmaları Merkezi|||eski
 teknokent-a|1300 855|enstitu|Teknokent A|||
 teknokent-b|1303 890|enstitu|Teknokent B|||
-sargem|290 610|enstitu|SARGEM|Ar-Ge uygulama merkezi||eski
 kulucka|1168 1206|enstitu|Teknokent Kuluçka Merkezi|||eski
 stadyum|1268 553|spor|Stadyum||açık spor sahası koşu pisti|
 spor-salonu|1165 566|spor|Kapalı Spor Salonu|||
@@ -81,7 +80,40 @@ hali-saha-b|544 792|spor|Halı Saha B||futbol|
 tenis|500 692|spor|Tenis Kortları|||
 basketbol|555 688|spor|Basketbol Sahası|||
 voleybol|527 669|spor|Voleybol Sahası|||
+unigarden|590 380|yurt|Ünigarden|Konutlar||
 yurtlar|1082 1175|yurt|Yurtlar|||eski
 kyk|1213 1324|yurt|KYK Erkek Öğrenci Yurdu|Yeri yaklaşık||eski
 sabahattin-zaim|1273 1375|yurt|Sabahattin Zaim Öğrenci Yurdu|||
 golbasi|1025 1432|yurt|Özel Gölbaşı Erkek Öğrenci Yurdu|||
+sargem|319 631|enstitu|SARGEM|Ar-Ge uygulama merkezi, LİPGUM|araştırma|
+toz-lab|272 592|enstitu|Toz Araştırma Laboratuvarı|||
+bimas|282 640|enstitu|Biyomedikal, Manyetik ve Yarıiletken Malzemeler Merkezi||bimas|
+makine-lab|272 507|enstitu|Makine Mühendisliği Laboratuvarı|||
+saitem|391 520|enstitu|SAİTEM Atölyesi|İleri Teknolojiler Uygulama Topluluğu|elektrikli araç topluluk|
+ford-otosan|340 781|enstitu|Ford Otosan Yazılım Ofisi|Bilgisayar Fakültesi binasında||
+ortadogu|1103 1303|enstitu|Ortadoğu Enstitüsü|||
+tomer|1050 1218|enstitu|TÖMER|Türkçe öğretim merkezi||
+esentepe-yurdu|1165 1281|yurt|Esentepe Öğrenci Yurdu|||
+helikopter|737 678|ortak|Helikopter Pisti|||
+manzara|1018 1237|ortak|Sapanca Gölü manzara noktası||seyir|
+otopark-insan|1008 622|ortak|Otopark, İnsan ve Toplum Bilimleri||park|
+trugo|1266 822|ortak|Trugo şarj istasyonu|Teknokent otoparkında|elektrikli araç şarj|
+ptt|813 603|ortak|PTT|Kampüs Çarşı'da|posta kargo|
+atm|673 551|ortak|Banka ATM'leri|Yemekhanenin yanında|para bankamatik|
+coffy|822 569|yeme|Coffy|Kampüs Çarşı'da|kahve kafe|
+gotik-cafe|831 969|yeme|Gotik Cafe|T1 Blok'un yanında|kahve kafe|
+ala-cafe|1296 850|yeme|Âlâ Cafe|Teknokent A'da|kahve kafe ala|
+kantin-ogrenci-isleri|1035 664|yeme|Öğrenci İşleri Kantini||kafe|
+sakli-bahce|448 969|yeme|Saklı Bahçe|Naturel Bahçe, geçici olarak kapalı||
+durak-carsi-k|761 580|ulasim|Durak, Çarşı|1. Ring Yolu|otobüs|
+durak-carsi-g|765 612|ulasim|Durak, Çarşı karşısı|1. Ring Yolu|otobüs|
+durak-enstitu|920 684|ulasim|Durak, Enstitüler|1. Ring Yolu|otobüs|
+durak-taskafe|909 710|ulasim|Durak, Taş Kafe|1. Ring Yolu|otobüs|
+durak-fen|557 478|ulasim|Durak, Fen Fakültesi|1. Ring Yolu|otobüs|
+durak-termal|202 464|ulasim|Durak, Termal Sprey|1. Ring Yolu|otobüs|
+durak-giris|153 591|ulasim|Durak, Esentepe girişi|2 Nolu Ring Yolu|otobüs|
+durak-ilahiyat|200 676|ulasim|Durak, İlahiyat|2 Nolu Ring Yolu|otobüs|
+durak-bilgisayar-k|348 803|ulasim|Durak, Bilgisayar Fakültesi|2 Nolu Ring Yolu|otobüs|
+durak-bilgisayar-g|339 818|ulasim|Durak, Bilgisayar Fakültesi karşısı|2 Nolu Ring Yolu|otobüs|
+durak-spor-k|1231 688|ulasim|Durak, Spor Bilimleri|1. Ring Yolu|otobüs|
+durak-spor-g|1268 686|ulasim|Durak, Spor Bilimleri karşısı|1. Ring Yolu|otobüs|

@@ -1,6 +1,6 @@
 'use strict';
 const T = THREE, $ = id => document.getElementById(id), gv = document.body, AZ = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const TUR = { fakulte: 'Fakülteler', ortak: 'Ortak yerler', yeme: 'Yeme içme', idari: 'İdari birimler', enstitu: 'Enstitü ve araştırma', subu: 'SUBÜ (Uygulamalı Bilimler)', spor: 'Spor', yurt: 'Yurtlar' };
+const TUR = { fakulte: 'Fakülteler', ortak: 'Ortak yerler', yeme: 'Yeme içme', idari: 'İdari birimler', enstitu: 'Enstitü ve araştırma', subu: 'SUBÜ (Uygulamalı Bilimler)', spor: 'Spor', ulasim: 'Duraklar', yurt: 'Yurtlar ve konutlar' };
 const kisit = (x, a, b) => Math.min(b, Math.max(a, x)), kar = (a, b, t) => a + (b - a) * t, yum = t => t * t * (3 - 2 * t);
 const sade = s => s.toLocaleLowerCase('tr').replace(/[ıİ]/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+ ]/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -218,13 +218,14 @@ function dokun(x, y) {
 }
 
 /* ---------- etiketler ---------- */
-let E = []; const benE = document.createElement('div'); benE.id = 'ben'; benE.innerHTML = '<i></i>'; benE.hidden = true;
+let E = [], YA = []; const benE = document.createElement('div'); benE.id = 'ben'; benE.innerHTML = '<i></i>'; benE.hidden = true;
 function etiketKur() {
   E = V.yerler.map(q => { const e = document.createElement('div'), s = document.createElement('span'); e.className = q.t; s.textContent = q.ad; e.append(document.createElement('i'), s); $('etiketler').append(e); return { e, s }; });
+  YA = V.yolad.map(([ad]) => { const e = document.createElement('div'); e.className = 'yolad'; e.textContent = ad; $('etiketler').append(e); return e; });
   $('etiketler').append(benE); document.fonts.ready.then(() => { E.forEach(q => q.g = 0); kirli = true; });
 }
 function izdus(x, y, z) { P.set(x, y, z).project(kam); return [(P.x + 1) * innerWidth / 2, (1 - P.y) * innerHeight / 2]; }
-const KUCUK = new Set(['yeme', 'spor', 'enstitu', 'yurt']);
+const KUCUK = new Set(['yeme', 'spor', 'enstitu', 'yurt', 'ulasim']);
 function etiketle() {
   const w = innerWidth, h = innerHeight, dolu = ['bul', 'kart', 'araclar', 'hakkindaac'].map(i => $(i).getBoundingClientRect()).filter(b => b.width).map(b => [b.left, b.top, b.right, b.bottom]), yakin = k.d < 240, sira = V.yerler.map((_, i) => i); if (sec >= 0) { sira.splice(sec, 1); sira.unshift(sec); }
   for (const n of sira) {
@@ -235,6 +236,7 @@ function etiketle() {
     const g = u.g / 2 + 4, a = [x - g, y - 34, x + g, y - 3], kucuk = !s && !yakin && KUCUK.has(q.t), cak = !s && (kucuk || a[0] < 0 || a[2] > w || dolu.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]));
     u.e.classList.toggle('sec', s); u.e.classList.toggle('nokta', cak); u.e.classList.toggle('ufak', kucuk); if (!cak) dolu.push(a);
   }
+  V.yolad.forEach(([, X, Y, Z], i) => { const [x, y] = izdus(X, Y, Z), e = YA[i], a = [x - 52, y - 9, x + 52, y + 9], g = k.d < 300 && a[0] > 0 && a[2] < w && y > 0 && y < h && !dolu.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]); e.style.display = g ? '' : 'none'; if (g) { dolu.push(a); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; } });
   if (ben) { const [x, y] = izdus(ben.x, ben.y, ben.z); benE.style.transform = `translate(${x}px,${y}px)`; }
 }
 
@@ -275,7 +277,7 @@ function listele() {
   if (!q) { for (const t in TUR) { const h = document.createElement('h3'); h.textContent = TUR[t]; S.append(h); V.yerler.forEach((y, n) => y.t == t && S.append(dugme(n, y.ad, y.ac))); } return; }
   const d = derslik(q); if (d) S.append(dugme(d.n, d.ad, d.ac, `${d.ad}: ${d.ac}`));
   else {
-    const kel = q.split(' '); V.yerler.map((y, n) => { const ad = sade(y.ad), hep = ` ${ad} ${sade(y.ac)} ${sade(y.ara)} ${sade(TUR[y.t])}`; return [(kel.every(w => hep.includes(' ' + w)) ? (ad == q ? 0 : ad.startsWith(q) ? 1 : kel.every(w => (' ' + ad).includes(' ' + w)) ? 2 : 3) : kel.every(w => hep.includes(w)) && q.length > 2 ? 4 : 9) + (y.t == 'yeme' && ad != q && !/kantin|yeme|kafe/.test(q) ? 2.5 : 0), n]; })
+    const kel = q.split(' '); V.yerler.map((y, n) => { const ad = sade(y.ad), hep = ` ${ad} ${sade(y.ac)} ${sade(y.ara)} ${sade(TUR[y.t])}`; return [(kel.every(w => hep.includes(' ' + w)) ? (ad == q ? 0 : ad.startsWith(q) ? 1 : kel.every(w => (' ' + ad).includes(' ' + w)) ? 2 : 3) : kel.every(w => hep.includes(w)) && q.length > 2 ? 4 : 9) + ((y.t == 'yeme' && ad != q && !/kantin|yeme|kafe/.test(q)) || (y.t == 'ulasim' && !/durak|otobus/.test(q)) ? 2.5 : 0), n]; })
       .filter(a => a[0] < 9).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, n]) => S.append(dugme(n, V.yerler[n].ad, V.yerler[n].ac)));
   }
   if (secenek.length) secenek[0].classList.add('on');
