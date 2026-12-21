@@ -5,7 +5,7 @@
 body.gece{--yuzey:#18212e;--yazi:#eef1f5;--soluk:#aab4c2;--cizgi:#33404f;--hafif:#243041;--vurgu:#f0b35c;--vurguyazi:#20160a;--golge:0 2px 14px #000a;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
-body{font:400 15px/1.45 "Open Sans",system-ui,sans-serif;color:var(--yazi);background:linear-gradient(var(--g1,#b9cfd8),var(--g2,#e9e6da));-webkit-tap-highlight-color:transparent}
+body{font:400 15px/1.45 "Open Sans",system-ui,sans-serif;color:var(--yazi);background:linear-gradient(var(--g1,#5f97c9) calc(var(--uf,0px) - 85vh),color-mix(in srgb,var(--g1,#5f97c9) 45%,var(--g2,#d3e0e6)) calc(var(--uf,0px) - 30vh),var(--g2,#d3e0e6) var(--uf,0px)) var(--g2,#d3e0e6);-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -18,7 +18,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #etiketler span{position:absolute;bottom:9px;left:0;transform:translateX(-50%);white-space:nowrap;font-weight:600;font-size:12px;line-height:1.25;padding:3px 7px;border-radius:5px;background:#fff;color:#1f2623;box-shadow:0 1px 4px #0005}
 #etiketler span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
 body.gece #etiketler span{background:#18212eee;color:#fff}
-#etiketler .nokta{z-index:1}#etiketler .nokta span{display:none}
+#etiketler .nokta{z-index:1}#etiketler .nokta span{display:none}#etiketler .ufak i{width:8px;height:8px;left:-4px;top:-4px;border-width:1.5px}
 #etiketler .sec{z-index:4}#etiketler .sec span{display:block;background:var(--c);color:#fff;font-size:14px}#etiketler .sec span::before{display:none}
 #ben i{left:-9px;top:-9px;width:18px;height:18px;border-width:3px;--c:#1a73e8;box-shadow:0 0 0 9px #1a73e840}#ben{z-index:5!important}
 

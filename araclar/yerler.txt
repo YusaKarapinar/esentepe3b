@@ -33,19 +33,26 @@ kutuphane|794 827|ortak|Merkez Kütüphane|Kırmızı çatılı bina|süleyman d
 kutuphane-ek|807 798|ortak|Kütüphane Ek Bina|||
 kongre|606 838|ortak|Kültür ve Kongre Merkezi||kkm konferans salonu|
 cami|938 576|ortak|Kampüs Camii|||
+kampus-hotel|612 585|ortak|Kampüs Hotel||otel konaklama|
 durak|567 945|ortak|Otobüs ve dolmuş durakları||otobüs minibüs|
 rektorluk|853 896|idari|Rektörlük|||
 ogrenci-isleri|1040 688|idari|Öğrenci İşleri||kayıt transkript belge|
 ogrenci-dekanligi|723 910|idari|Öğrenci Dekanlığı|Bilgisayar Araştırma Merkezi de bu binada|baum uzem|
 erasmus|795 690|idari|SAÜSEM ve Uluslararası Ofis|Sürekli eğitim ve Erasmus+ işleri|erasmus değişim|
-osym|876 723|idari|ÖSYM Kampüs Bürosu|||
+osym|867 730|idari|ÖSYM Kampüs Bürosu|Taş Kafe'nin yanında||
+basimevi|1100 577|idari|Rektörlük Basımevi|||
+isitma|629 731|idari|Isıtma Merkezi|||
 mediko|1055 627|idari|Mediko|Sağlık merkezi|doktor revir|
 yapi-isleri|1112 969|idari|Yapı İşleri|||
+tas-kafe|877 722|yeme|Taş Kafe||kahve kafe|
+lumo|788 566|yeme|Lumo Coffee|Kampüs Çarşı'da|kahve kafe|
+merkez-kantin|782 777|yeme|Merkez Kantin|Kütüphanenin yanında||
 yemekhane|668 567|yeme|Öğrenci Yemekhanesi|||
 kafeterya|667 595|yeme|Merkez Kafeterya|||
-carsi|806 577|yeme|Kampüs Çarşı||banka atm ptt lumo coffee|
+carsi|812 590|yeme|Kampüs Çarşı||banka atm ptt|
 personel-yemekhanesi|470 630|yeme|Personel Yemekhanesi|Preklinik Laboratuvarı da bu binada||
 kantin-muhendislik|715 828|yeme|Mühendislik Kantini|||
+genc-ofis|911 642|ortak|Genç Ofis|||
 kantin-enstitu|934 655|yeme|Enstitü Kantini||merkez|
 kantin-isletme|1040 924|yeme|İşletme Kantini|||
 kantin-fen|546 517|yeme|Fen Edebiyat Kantini|||
@@ -58,8 +65,11 @@ fen-bilimleri|968 688|enstitu|Fen Bilimleri Enstitüsü||yüksek lisans doktora|
 sosyal-bilimler|954 681|enstitu|Sosyal Bilimler Enstitüsü||yüksek lisans doktora|
 saglik-bilimleri-enstitu|941 673|enstitu|Sağlık Bilimleri Enstitüsü||yüksek lisans doktora|
 ortadogu|1104 1271|enstitu|Ortadoğu Enstitüsü|||
-bilgisayar-lab|1105 576|enstitu|Merkezi Bilgisayar Laboratuvarları|||
-isefam|611 593|enstitu|İSEFAM|İslam Ekonomisi ve Finansı Merkezi|kampüs hotel otel|
+bilgisayar-lab|1107 574|enstitu|Merkezi Bilgisayar Laboratuvarları|||
+isefam|609 600|enstitu|İSEFAM|İslam Ekonomisi ve Finansı Merkezi||
+termal-sprey|202 512|enstitu|Termal Sprey Laboratuvarı|||
+malzeme-lab|236 492|enstitu|Malzeme Yüzey Teknolojileri Laboratuvarı|||
+diaspora|1047 1267|enstitu|Diaspora Araştırmaları Merkezi|||eski
 teknokent-a|1300 855|enstitu|Teknokent A|||
 teknokent-b|1303 890|enstitu|Teknokent B|||
 sargem|290 610|enstitu|SARGEM|Ar-Ge uygulama merkezi||eski
