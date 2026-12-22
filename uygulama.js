@@ -121,16 +121,18 @@ async function yukle() {
     zeminMesh = new T.Mesh(g, mal); zeminMesh.receiveShadow = true; sahne.add(zeminMesh);
     let inen = 0; const bitti = () => { if (!--inen) tazele(); };       // karoların hepsi inince tek kare çizilir
     const acik = new Map(), enCok = kucukEkran ? 6 : 9;           // en son kullanılan sonda; telefon belleği dolmasın
-    karoKur = ({ x, y, R }) => {
-      if (innerHeight * r.getPixelRatio() / (.4617 * uzaklik()) < 11) return;
-      const ist = []; for (let n = 0; n < KN * KN; n++) { const cx = (n % KN + .5) * ke - V.en / 2, cy = (Math.floor(n / KN) + .5) * kb - V.boy / 2, u = Math.hypot(Math.max(0, Math.abs(cx - x) - ke / 2), Math.max(0, Math.abs(cy - y) - kb / 2)); if (u < R) ist.push([Math.hypot(cx - k.x, cy - k.y), n, cx, cy]); }
+    karoKur = ({ x, y, R }, m) => {                                // m: açılış uçuşu için önceden, bu noktadan başlayarak indir
+      if (!m && innerHeight * r.getPixelRatio() / (.4617 * uzaklik()) < 11) return;
+      const ist = []; for (let n = 0; n < KN * KN; n++) { const cx = (n % KN + .5) * ke - V.en / 2, cy = (Math.floor(n / KN) + .5) * kb - V.boy / 2, u = Math.hypot(Math.max(0, Math.abs(cx - x) - ke / 2), Math.max(0, Math.abs(cy - y) - kb / 2)); if (u < R) ist.push([Math.hypot(cx - (m ?? k).x, cy - (m ?? k).y), n, cx, cy]); }
+      const soz = [];
       ist.sort((a, b) => a[0] - b[0]).splice(enCok);
       for (const [, n, cx, cy] of ist.reverse()) {
         const v = acik.get(n); if (v) { acik.delete(n); acik.set(n, v); continue; }
         const kayit = {}; acik.set(n, kayit); inen++;
-        resim(`yakin/${n}.webp${SURUM}`).then(t => { if (acik.get(n) != kayit) return t.dispose(); kayit.t = t; mal[n] = kayit.m = zeminMalzeme(t, O, [cx, cy, ke + 2 * PAY / KP, kb + 2 * PAY / KP]); }, () => { if (acik.get(n) == kayit) acik.delete(n); }).then(bitti);
+        soz.push(resim(`yakin/${n}.webp${SURUM}`).then(t => { if (acik.get(n) != kayit) return t.dispose(); r.initTexture(t); kayit.t = t; mal[n] = kayit.m = zeminMalzeme(t, O, [cx, cy, ke + 2 * PAY / KP, kb + 2 * PAY / KP]); }, () => { if (acik.get(n) == kayit) acik.delete(n); }).then(bitti));
       }
       for (const [n, v] of acik) { if (acik.size <= enCok) break; acik.delete(n); mal[n] = uzak; v.t?.dispose(); v.m?.dispose(); }
+      return Promise.all(soz);
     }; }
   // uzak arazi: Sapanca Gölü ve dağlar
   { const [hu, au, r0, r1] = V.uzak, p = new Float32Array(hu * au * 3), rk = new Float32Array(hu * au * 3), su = new Float32Array(hu * au), ix = [], c = new T.Color();
@@ -164,8 +166,8 @@ async function yukle() {
     im.frustumCulled = false; ekle(im);
     const iy = new T.InstancedMesh(gy, ay, YAKIN); iy.instanceColor = new T.InstancedBufferAttribute(new Float32Array(YAKIN * 3), 3); iy.count = 0; iy.frustumCulled = false; iy.receiveShadow = true; sahne.add(iy); cift.push([im, iy]);
   }
-  agacKur = () => {
-    const yakin = k.d < 150, ox = k.x + .16 * (kam.position.x - k.x), oy = k.y + .16 * (kam.position.y - k.y), aday = [], enUzak = 44 ** 2;
+  agacKur = m => {                                             // m: açılış uçuşunda sabit merkez
+    const yakin = m || k.d < 150, ox = m ? m.x : k.x + .16 * (kam.position.x - k.x), oy = m ? m.y : k.y + .16 * (kam.position.y - k.y), aday = [], enUzak = 44 ** 2;
     if (yakin) cift.forEach(([im], c) => { const m = im.instanceMatrix.array; for (let j = 0; j < im.count; j++) { const u = (m[j * 16 + 12] - ox) ** 2 + (m[j * 16 + 13] - oy) ** 2; if (u < enUzak) aday.push([u, c, j]); } });
     aday.sort((a, b) => a[0] - b[0]); uOdak.value.set(ox, oy, !yakin ? -1 : Math.sqrt(aday[YAKIN]?.[0] ?? enUzak)); aday.splice(YAKIN);
     cift.forEach(([im, iy], c) => { let n = 0; for (const [, d, j] of aday) if (d == c) { iy.instanceMatrix.array.set(im.instanceMatrix.array.subarray(j * 16, j * 16 + 16), n * 16); iy.instanceColor.array.set(im.instanceColor.array.subarray(j * 3, j * 3 + 3), n++ * 3); } iy.count = n; iy.instanceMatrix.needsUpdate = iy.instanceColor.needsUpdate = true; });
@@ -392,8 +394,39 @@ $('konum').onclick = () => {
 $('hakkindaac').onclick = () => $('hakkinda').showModal(); $('hakkindakapat').onclick = () => $('hakkinda').close(); $('hakkinda').onclick = e => { if (e.target == $('hakkinda')) $('hakkinda').close(); };
 
 /* ---------- açılış ---------- */
-function turBitir() {
-  if (!gv.classList.contains('tur')) return; gv.classList.remove('tur'); uc(genel(), 1100);
+// Gölden kampüse tek süzülüş. Durak: [sn, a, b, kameranın gerçek uzaklığı, x, y, z]; aralar hızı kesilmeyen eğriyle geçilir.
+const TURMERKEZ = { x: 4, y: 14 }, TURSN = 6.8, TURAD = [['cami', 1.5, 3.0], ['kutuphane', 2.7, 4.3], ['m3', 3.9, 5.3]];
+let turT = -1, agir = 0, turE;
+function turYolu(t) {
+  const dik = innerHeight > innerWidth, g = genel(), f = uzaklik() / k.d, y = dik ? 1.65 : 1;
+  const Y = [[0, 2.3, .15, dik ? 330 : 215, 8, 22, dik ? 27 : 25], [2.1, 1.98, .27, 84 * y, dik ? 27 : 20, dik ? 40 : 28, 23], [3.6, 1.2, .35, 52 * y, 3, 15, 23], [4.8, .42, .43, 66 * y, -4, 14, 22], [TURSN, g.a, g.b, g.d * f, g.x, g.y, g.z]].map(q => [q[0], q[1], q[2], Math.log(q[3]), ...q.slice(4)]);
+  let i = 0; while (i < Y.length - 2 && t > Y[i + 1][0]) i++;
+  const A = Y[i], B = Y[i + 1], s = B[0] - A[0], u = kisit((t - A[0]) / s, 0, 1), eg = (j, n) => j == Y.length - 1 ? 0 : j == 0 ? (Y[1][n] - Y[0][n]) / (Y[1][0] - Y[0][0]) * .6 : (Y[j + 1][n] - Y[j - 1][n]) / (Y[j + 1][0] - Y[j - 1][0]);
+  const h = [1, 2, 3, 4, 5, 6].map(n => (2 * u ** 3 - 3 * u * u + 1) * A[n] + (u ** 3 - 2 * u * u + u) * s * eg(i, n) + (3 * u * u - 2 * u ** 3) * B[n] + (u ** 3 - u * u) * s * eg(i + 1, n));
+  const yk = agir * Math.sin(Math.PI * kisit(t / TURSN, 0, 1));              // telefon yetişemiyorsa daha yüksekten geç
+  return { a: h[0], b: h[1] + .22 * yk, d: Math.exp(h[2]) * (1 + .5 * yk) / f, x: h[3], y: h[4], z: h[5] };
+}
+function turAdlari() {
+  turE ??= TURAD.map(([ad]) => { const q = V.yerler.find(q => q.k == ad), e = document.createElement('div'), s = document.createElement('span'); e.className = q.t; s.textContent = q.ad.split(',')[0]; e.append(s); $('turad').append(e); return { q, e }; });
+  turE.forEach(({ q, e }, i) => { const [, t0, t1] = TURAD[i], o = turT < t0 || turT > t1 ? 0 : yum(Math.min(1, (turT - t0) / .35, (t1 - turT) / .35)); e.style.opacity = o; if (o) { const [x, y] = izdus(q.x, q.y, q.z + .3); e.style.transform = `translate(${x.toFixed(1)}px,${(y + 10 * (1 - o)).toFixed(1)}px)`; } });
+}
+// Başlık küçülüp arama kutusuna kayar, kutu onun yerinde belirir
+function baslikTasi() {
+  if (gv.classList.contains('bitis')) return; const h = document.querySelector('#acilis h1'), m = document.createRange(); m.selectNodeContents(h); const a = m.getBoundingClientRect(), o = h.getBoundingClientRect(), b = $('kutu').getBoundingClientRect(), s = 20 / parseFloat(getComputedStyle(h).fontSize);
+  h.style.transform = `translate(${b.left + 46 - o.left - (a.left - o.left) * s}px,${b.top + (b.height - o.height * s) / 2 - o.top}px) scale(${s})`; gv.classList.add('bitis');
+}
+function tur() {
+  const no = ++ucus; let t0, son;
+  const adim = t => {
+    if (no != ucus) return; t0 ??= t; if (son && t > son) agir = kisit(agir + (t - son > 45 && t - t0 > 300 ? 1 : -.5) * (t - son) / 1200, 0, 1); son = t;
+    turT = (t - t0) / 1000; Object.assign(k, turYolu(Math.min(turT, TURSN))); kirli = true; gv.classList.toggle('ucusta', turT > 1.7); if (turT > TURSN - 1.05) baslikTasi();
+    if (turT < TURSN) requestAnimationFrame(adim); else turBitir(true);
+  };
+  requestAnimationFrame(adim); setTimeout(() => no == ucus && turBitir(), TURSN * 1000 + 3000);          // sekme arkadaysa takılı kalmasın
+}
+function turBitir(vardi) {
+  if (!gv.classList.contains('tur')) return; gv.classList.remove('tur'); gv.classList.add('sirali'); turT = -1; turE?.forEach(q => q.e.style.opacity = 0); setTimeout(() => gv.classList.remove('sirali', 'bitis', 'ucusta'), 1500);
+  if (vardi === true) { ucus++; kirli = true; } else uc(genel(), 1100);
   let g; try { g = localStorage.ipucu; localStorage.ipucu = 1; } catch { } if (!g) bildir(matchMedia('(pointer:coarse)').matches ? 'Tek parmakla döndür, iki parmakla kaydır ve yaklaştır' : 'Sürükleyerek döndür, sağ tuşla kaydır, tekerlekle yaklaştır');
 }
 $('gec').onclick = turBitir;
@@ -405,7 +438,7 @@ function boyut() {
 }
 addEventListener('resize', boyut);
 function ciz(durdu) {
-  kamera(); golgeSig(gorunen(), durdu); if (lamba) lamba.material.size = 20 * kisit(k.d / 240, .3, 1); r.render(sahne, kam); if (!gv.classList.contains('tur')) etiketle();
+  kamera(); golgeSig(gorunen(), durdu); if (lamba) lamba.material.size = 20 * kisit(k.d / 240, .3, 1); r.render(sahne, kam); if (!gv.classList.contains('tur')) etiketle(); else if (turT >= 0) turAdlari();
 }
 let onceki = 0, yavas = 0, sonKare = 0, durgun = false;
 function yerles() { durgun = true; if (r.getPixelRatio() != tam) r.setPixelRatio(tam); kamera(); agacKur(); karoKur(gorunen()); ciz(true); }
@@ -423,8 +456,11 @@ yukle().then(() => {
   boyut(); isikla(); etiketKur(); setInterval(() => tema == 'simdi' && isikla(), 60000);
   if (n >= 0 || AZ || s.has('tursuz')) { gv.classList.remove('tur'); Object.assign(k, genel()); if (n >= 0) secim(n, true); }
   else {
-    $('durum').textContent = 'Fakülteni, dersliğini, kantinini bul'; $('gec').hidden = false; Object.assign(k, { a: 3.35, b: .15, d: 175, x: 0, y: 12, z: 22 }); sinirla();
-    const no = ucus; setTimeout(() => { if (no == ucus) uc({ a: 2.2, b: .24, d: 165, x: 0, y: 18, z: 21 }, 3600, () => uc(genel(), 3000, turBitir)); }, 350);
+    const no = ucus;
+    $('durum').textContent = 'Fakülteni, dersliğini, kantinini bul'; $('gec').hidden = false;
+    Object.assign(k, turYolu(0)); agacKur(TURMERKEZ);
+    Promise.race([karoKur({ ...TURMERKEZ, R: 30 }, TURMERKEZ), new Promise(r => setTimeout(r, 1500))]).then(() => no == ucus && tur());
   }
+  ciz(); gv.classList.remove('yukleniyor');
   requestAnimationFrame(dongu); window.HAZIR = true;
 }).catch(h => { console.error(h); $('durum').textContent = 'Kampüs yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'; });

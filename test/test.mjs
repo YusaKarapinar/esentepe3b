@@ -63,7 +63,14 @@ const GRUP = {
     await t.c('Browser.resetPermissions'); await t.c('Browser.setPermission', { permission: { name: 'geolocation' }, setting: 'denied', origin: o }); await t.js("$('konum').click()"); await t.bek(900); ok('izin yok', (await t.js("$('bildirim').textContent")).includes('izni'), await t.js("$('bildirim').textContent"));
   }],
   tur: [[1400, 860, false], async (t, ok) => {
-    await t.git(U + '?isik=gunduz'); ok('tur başlar', await t.js("document.body.classList.contains('tur')")); for (let i = 0; i < 100 && await t.js("document.body.classList.contains('tur')"); i++) await t.bek(250); await t.bek(1800); ok('tur biter', await t.js("!document.body.classList.contains('tur')")); await resim(t, 'masaustu');
+    await t.git(U + '?isik=gunduz'); ok('tur başlar', await t.js("document.body.classList.contains('tur')")); for (let i = 0; i < 100 && await t.js("document.body.classList.contains('tur')"); i++) await t.bek(250); await t.bek(1800); ok('tur biter', await t.js("!document.body.classList.contains('tur')")); await dur(t); ok('tur genel görünümde biter', await t.js("Object.entries(genel()).every(([n,x])=>Math.abs(k[n]-x)<.01)")); await resim(t, 'masaustu');
+    ok('uçuş boyunca kamera sıçramaz', await t.js("(()=>{agir=0;let o=turYolu(0);for(let s=.02;s<=TURSN+.02;s+=.02){const y=turYolu(s);if(Math.abs(y.a-o.a)>.03||Math.abs(y.b-o.b)>.012||Math.abs(Math.log(y.d/o.d))>.035||Math.hypot(y.x-o.x,y.y-o.y)>.6)return false;o=y}return true})()"));
+    ok('uçuşta gösterilen adlar listede var', await t.js("TURAD.every(([a])=>V.yerler.some(q=>q.k==a))"));
+    await t.js("localStorage.tur = '1'"); // Eski sürümde turu izleyen ziyaretçi
+    await t.git(U + '?isik=gunduz');
+    for (let i = 0; i < 100 && await t.js("document.body.classList.contains('tur')"); i++) await t.bek(250);
+    await dur(t);
+    ok('ikinci girişte de tam uçuş tamamlanır', await t.js("!document.body.classList.contains('tur') && turE?.length === TURAD.length && Object.entries(genel()).every(([n,x])=>Math.abs(k[n]-x)<.01)"));
   }],
   turgec: [[1400, 860, false], async (t, ok) => { await t.git(U + '?isik=gunduz'); await t.js("$('gec').click()"); ok('tur geçilir', await t.js("!document.body.classList.contains('tur')")); }],
   yatay: [[740, 360, true], async (t, ok) => { await t.git(U + '?yer=siyasal-s1&isik=gunduz'); await t.bek(2500); await resim(t, 'yatay'); ok('yatay telefon açılır', await t.js('V.yerler[sec].k') == 'siyasal-s1'); }],
