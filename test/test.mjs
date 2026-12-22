@@ -9,7 +9,7 @@ let hatali = 0;
 const dur = t => t.js("new Promise((r,h)=>{const s=performance.now();let o='',n=0;const a=()=>{const y=JSON.stringify([k,kayma]);n=y==o?n+1:0;o=y;if(n>=8)r();else if(performance.now()-s>40000)h(Error('kamera durmadı'));else requestAnimationFrame(a)};requestAnimationFrame(a)})");
 const yaz = (t, s) => t.js(`(()=>{const a=$('ara');a.focus();a.value=${JSON.stringify(s)};a.dispatchEvent(new Event('input'));return secenek.map(b=>b.firstChild.firstChild.textContent+'|'+(b.querySelector('small')?.textContent||''))})()`);
 const resim = (t, ad) => t.cek(path.join(CIKTI, ad + '.png'));
-// Çizim yazılımla yapılıyor ve işlemciyi dolduruyor: ekran görüntüsü ve dokunma grupları gerçek telefon gibi 2x, kalanı 1x çizilir.
+// Çizim yazılımla yapılıyor ve işlemciyi dolduruyor: ekran görüntüsü ve dokunma grupları gerçek telefon gibi 2x, kalanı 1x çizilir (durunca keskin kare dahil; onu yakin grubu dener).
 const TEL = [390, 844, true], TEL1 = [390, 844, true, 1];
 
 const GRUP = {
@@ -45,6 +45,13 @@ const GRUP = {
     await t.git(U + '?yer=m3&isik=gunduz'); await dur(t); await t.js('k.d=45;kirli=true;0');
     await t.js("$('genel').click()"); await dur(t); ok('tüm kampüs', Math.abs(await t.js('k.d') - 330) < 1, await t.js('k.d'));
   }],
+  yakin: [TEL, async (t, ok) => {
+    await t.git(U + '?yer=m3&isik=gunduz'); await dur(t); const bekle = async x => { for (let i = 0; i < 80; i++) { if (await t.js(x)) return true; await t.bek(250); } return false; };
+    await t.js("dk=1;k.d=45;kirli=true;new Promise(r=>{const a=()=>durgun||kirli?requestAnimationFrame(a):r(0);a()})"); ok('hareket düşük çözünürlükle başlasa da durunca tam çözünürlüğe çıkar', await bekle('durgun&&r.getPixelRatio()==tam&&tam>=2'), await t.js('r.getPixelRatio()+"/"+tam'));
+    ok('yakın zemin karosu iner', await bekle('durgun&&new Set(zeminMesh.material).size>1'), await t.js('new Set(zeminMesh.material).size-1'));
+    ok('yakın ağaçlar çizilir', await t.js('uOdak.value.z>5'), await t.js('Math.round(uOdak.value.z)')); ok('gölge görünen yere sıkışır', await t.js('golge.R<110'), await t.js('Math.round(golge.R)')); await resim(t, 'yakin');
+    await t.js("$('genel').click()"); await dur(t); ok('uzaklaşınca gölge bütün haritayı kaplar', await bekle('durgun&&golge.R==150&&uOdak.value.z<0'), await t.js('golge.R'));
+  }],
   gece: [TEL, async (t, ok) => {
     await t.git(U + '?tursuz&isik=gunduz');
     await t.js("$('tema').click()"); ok('gece modu', await t.js("tema=='gece'&&document.body.classList.contains('gece')")); await t.bek(800); await resim(t, 'gece'); await t.js("$('hakkindaac').click()"); await t.bek(300); await resim(t, 'hakkinda');
@@ -71,11 +78,11 @@ const GRUP = {
 const bilinmeyen = (secili || []).filter(a => !GRUP[a]); if (bilinmeyen.length) { console.error('Bilinmeyen grup:', bilinmeyen.join(), '\nGruplar:', Object.keys(GRUP).join()); process.exit(2); }
 async function kos(ad) {
   const [boy, f] = GRUP[ad], sat = [], ok = (a, b, c = '') => { if (!b) hatali++; sat.push((b ? 'OK   ' : 'HATA ') + a + (c !== '' ? ' [' + c + ']' : '')); }, t0 = Date.now(); let t;
-  try { t = await ac(...boy); await f(t, ok); } catch (e) { ok(ad + ' ' + e.message, false); }
+  try { t = await ac(...boy); if (boy[3] == 1) { const g = t.git; t.git = async u => { await g(u); await t.js('tam=dk;0'); }; } await f(t, ok); } catch (e) { ok(ad + ' ' + e.message, false); }
   if (t) { ok(ad + ' konsol temiz', !t.hata.length, t.hata.slice(0, 2).join('|')); await t.son(); }
   console.log(`-- ${ad} (${((Date.now() - t0) / 1000).toFixed(0)} sn)\n` + sat.join('\n'));
 }
 // Gruplar birbirinden bağımsız. Aynı anda en çok çekirdeğin yarısı kadar tarayıcı: makineyi boğmasın, zamanlama ölçümleri bozulmasın.
-const sira = ['tur', 'hareket', 'dokunma', 'konum', 'yavas', 'arama', 'genel', 'secim', ...Object.keys(GRUP)].filter((a, i, d) => d.indexOf(a) == i && (!secili || secili.includes(a)));
+const sira = ['tur', 'yakin', 'hareket', 'dokunma', 'konum', 'yavas', 'arama', 'genel', 'secim', ...Object.keys(GRUP)].filter((a, i, d) => d.indexOf(a) == i && (!secili || secili.includes(a)));
 await Promise.all(Array.from({ length: Math.max(2, Math.min(6, os.availableParallelism() >> 1)) }, async () => { for (let a; a = sira.shift();) await kos(a); }));
 S.kapat(); console.log(hatali ? hatali + ' HATA' : 'HEPSİ GEÇTİ', '· ekran görüntüleri', CIKTI); process.exitCode = hatali ? 1 : 0;

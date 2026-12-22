@@ -2,7 +2,7 @@
 # requires-python = "==3.12.*"
 # dependencies = ["numpy", "scipy", "shapely", "trimesh", "manifold3d", "mapbox-earcut", "fonttools", "pillow"]
 # ///
-"""Site verisini üretir: kampus.bin(.gz), veri.json, zemin.webp, cevre.webp
+"""Site verisini üretir: kampus.bin(.gz), veri.json, zemin.webp, cevre.webp, yakin/*.webp
 Kullanım: uv run araclar/uret.py <maket klasörü>        (paket sürümleri uret.py.lock içinde)
 Uydu görüntüsü yalnız ölçüm içindir (çatı rengi, zemin türü, ağaç yeri); siteye konmaz."""
 import gzip, json, math, multiprocessing, sys, numpy as np, shapely as sh, denetle
@@ -145,16 +145,20 @@ gol = unary_union([p for e in m.veri if e.get('tags', {}).get('name') == 'Sapanc
 k = dik(stad); u = (k[1] - k[0]) / np.hypot(*(k[1] - k[0])); c = k.mean(0); L_, H_ = np.hypot(*(k[1] - k[0])), np.hypot(*(k[3] - k[0]))
 def kap(b): return LineString([stc - u * (L_ - H_) / 2, stc + u * (L_ - H_) / 2]).buffer(H_ / 2 - b)      # stadyum kapsülü
 stc = c
-def zemin_resmi(gw, gh, PX, SS, kaynak):
+serit = []                                                   # otopark çizgileri, yalnız yakın karolarda
+def zemin_resmi(gw, gh, PX, SS, kaynak, yakin=False):      # yakin: aynı resmin keskin kenarlı, ayrıntılı hâli
+    oy = PX / 14 if yakin else 1; kes = 13 if yakin else 5; kenar = 0
     W, D = int(2 * gw), int(2 * gh); GN, YK = W * PX, D * PX
     gX, gY = np.meshgrid((np.arange(GN // 2) + .5) * 2 / PX - W / 2, D / 2 - (np.arange(YK // 2) + .5) * 2 / PX)
     R_, G_, B_ = [ornek(gaussian_filter(kaynak[..., i], 1.3), gX, gY) for i in range(3)]; 
     bmask = np.asarray((lambda i, d: [d.polygon([((x + W / 2) * PX / 2, (D / 2 - y) * PX / 2) for x, y in p.buffer(.3).exterior.coords], fill=1) for p in m.polys(izler)] and i)(*(lambda i: (i, ImageDraw.Draw(i)))(Image.new('L', (GN // 2, YK // 2))))).astype(bool)
     dolu = distance_transform_edt(bmask, return_distances=False, return_indices=True); R_, G_, B_ = [q[tuple(dolu)] for q in (R_, G_, B_)]      # bina altını komşu zeminle doldur
+    if yakin:                                               # toprak ve çim sınırı düz bulanıklık yerine girintili olsun
+        kz = np.random.default_rng(9); kenar = sum(k * (lambda q: q / q.std())(gaussian_filter(kz.normal(size=gX.shape).astype('f4'), s)) for s, k in ((1.5, .05), (5, .08), (14, .09)))
     Lm = .3 * R_ + .59 * G_ + .11 * B_; mx = np.maximum(np.maximum(R_, G_), B_); dy = (mx - np.minimum(np.minimum(R_, G_), B_)) / (mx + 1)
-    yum = lambda a, s=2.2: np.clip((gaussian_filter(a.astype(float), s) - .5) * 5 + .5, 0, 1)[..., None]
+    yum = lambda a, s=2.2: np.clip((gaussian_filter(a.astype(float), s * oy) - .5 + kenar) * kes + .5, 0, 1)[..., None]
     renk = lambda h: np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float)
-    yesil = np.clip((G_ - R_) / 26, 0, 1)[..., None]; ton = gaussian_filter(Lm, 5)[..., None]
+    yesil = np.clip((G_ - R_) / 26, 0, 1)[..., None]; ton = gaussian_filter(Lm, 5 * oy)[..., None]
     z = renk('9c9c68') * (1 - yesil) + renk('76934f') * yesil; z = z * np.clip(.8 + ton / 480, .8, 1.1)
     toprak = (R_ > G_ * 1.03) & (dy > .17) & (Lm > 88); k = yum(toprak); z = z * (1 - k) + (renk('ab9068') * np.clip(.75 + ton / 480, .8, 1.12)) * k
     beton = (dy < .19) & (Lm > 112); k = yum(beton); z = z * (1 - k) + renk('c3beb0') * k
@@ -219,6 +223,8 @@ def zemin_resmi(gw, gh, PX, SS, kaynak):
     hat = lambda *p: cizgi(LineString([f(*q) for q in p]), 'f6f6f0', .07)
     hat((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1)); hat((0, -1), (0, 1)); cizgi(LineString(Point(f(0, 0)).buffer(1.35).exterior.coords), 'f6f6f0', .07)
     for s in (-1, 1): hat((s, -.6), (s * .7, -.6), (s * .7, .6), (s, .6)); hat((s, -.27), (s * .9, -.27), (s * .9, .27), (s, .27))
+    if yakin:
+        for l in serit: cizgi(l, 'ece9df', .03)
     resim = resim.resize((GN, YK), Image.LANCZOS)
     return resim, W, D, GN, YK
 
@@ -249,20 +255,31 @@ for g in otopark:
     sira = [.45] if en_ < 1.8 else [q for j in range(int(en_ / 2.35) + 1) for q in (j * 2.35 + .45, j * 2.35 + 1.9) if q < en_ - .3]
     for q in sira:
         for w_ in np.arange(.35, uz - .2, .41):
-            p = k[0] + a * w_ + b * q; ko = np.array([p + a * .15 + b * .33, p - a * .15 + b * .33, p - a * .15 - b * .33, p + a * .15 - b * .33])
+            p = k[0] + a * w_ + b * q; l = LineString([p + a * .205 - b * .33, p + a * .205 + b * .33])
+            if ser.contains(l): serit.append(l)
+            ko = np.array([p + a * .15 + b * .33, p - a * .15 + b * .33, p - a * .15 - b * .33, p + a * .15 - b * .33])
             if ser.contains(Polygon(ko)) and rng.uniform() < .62: arac.append((p[0], p[1], zemin(p[0], p[1]), (math.atan2(b[1], b[0]) + 2 * math.pi) % (2 * math.pi) * 1000, rng.integers(0, 12)))
 # resimler: ağaç ve bina diplerini koyulaştır
-def golgele(r, W, D, GN, YK, PX):
+def golge(W, D, GN, YK, PX):
     i = Image.new('L', (GN // 2, YK // 2)); q = ImageDraw.Draw(i); f = PX / 2; nk = lambda x, y: ((x + W / 2) * f, (D / 2 - y) * f)
     for x, y, _, s, *_ in A: X_, Y_ = nk(x, y); e = s / 1000 * f; q.ellipse([X_ - e, Y_ - e, X_ + e, Y_ + e], fill=190)
     for p in m.polys(izler): q.polygon([nk(*c) for c in p.buffer(.25).exterior.coords], fill=255)
-    g = np.asarray(Image.fromarray(np.uint8(gaussian_filter(np.asarray(i).astype(float), .42 * f))).resize((GN, YK), Image.BICUBIC))[..., None] / 255
-    return Image.fromarray(np.uint8(np.asarray(r) * (1 - g * np.array([.5, .42, .46]))))
+    return Image.fromarray(np.uint8(gaussian_filter(np.asarray(i).astype(float), .42 * f))).resize((GN, YK), Image.BICUBIC)
+def golgele(r, g):
+    g = np.asarray(g)[..., None] / 255; return Image.fromarray(np.uint8(np.asarray(r) * (1 - g * np.array([.5, .42, .46]))))
 W, D = m.W, m.D
-def yap(i):                                                  # iki resim birbirinden bağımsız, ayrı süreçte çizilir
+KARO, KPX, PAY = 4, 32, 8                                    # yakın zemin: 4x4 karo, mm başına piksel, kenar payı (piksel)
+def yakin_yap():
+    r, *o = zemin_resmi(W / 2, D / 2, KPX, 2, uydu, True); g = golge(*map(int, o), KPX); a, b = r.width // KARO, r.height // KARO; (kok / 'yakin').mkdir(exist_ok=True)
+    r, g = [Image.fromarray(np.pad(np.asarray(q), ((PAY, PAY), (PAY, PAY), (0, 0))[:np.asarray(q).ndim], 'edge')) for q in (r, g)]
+    for j in range(KARO):                                    # j: güneyden kuzeye
+        for i in range(KARO):
+            kt = (i * a, (KARO - 1 - j) * b, (i + 1) * a + 2 * PAY, (KARO - j) * b + 2 * PAY); golgele(r.crop(kt), g.crop(kt)).save(kok / f'yakin/{j * KARO + i}.webp', quality=74, method=4)
+def yap(i):                                                  # resimler birbirinden bağımsız, ayrı süreçte çizilir
+    if i == 2: return yakin_yap()
     gw, gh, px, kay, ad, kal = [(W / 2, D / 2, 14, uydu, 'zemin', 82), (GEN, GEN, 4, uydu2, 'cevre', 78)][i]
-    r, *o = zemin_resmi(gw, gh, px, 2, kay); golgele(r, *map(int, o), px).save(kok / (ad + '.webp'), quality=kal, method=4)
-sur = [multiprocessing.get_context('fork').Process(target=yap, args=(i,)) for i in (0, 1)]; [q.start() for q in sur]
+    r, *o = zemin_resmi(gw, gh, px, 2, kay); golgele(r, golge(*map(int, o), px)).save(kok / (ad + '.webp'), quality=kal, method=4)
+sur = [multiprocessing.get_context('fork').Process(target=yap, args=(i,)) for i in (0, 1, 2)]; [q.start() for q in sur]
 
 # ---------- arazi ----------
 gx = np.linspace(-GEN, GEN, 161); X, Y = np.meshgrid(gx, gx); n, w = X.shape
@@ -289,7 +306,7 @@ for ad, v, f in (('z', zv, zf), ('b', bv, bf)): koy(ad + 'v', konum(v), '<u2'); 
 koy('bu', np.where(bu != 0, np.round((bu + 40) * 150), 0), '<u2'); koy('bb', bb, '<u1'); koy('br', br, '<u1'); koy('bd', np.vstack(DD), '<u1'); koy('ba', np.concatenate(AC), '<u2'); koy('ag', np.c_[konum(A[:, :3]), A[:, 3:5]], '<u2'); koy('uz', np.round((uz + 40) * 50), '<u2'); koy('uc', np.c_[uc, np.clip(128 + d_ * 6, 0, 255)], '<u1'); koy('la', konum(np.array(LL)), '<u2'); C_ = np.array(arac); koy('ar', np.c_[konum(C_[:, :3]), C_[:, 3:]], '<u2')
 ham = b''.join(parca); (kok / 'kampus.bin').write_bytes(ham); (kok / 'kampus.bin.gz').write_bytes(gzip.compress(ham, 9, mtime=0))
 for y in yerler: y['x'], y['y'], y['z'] = round(y['x'], 2), round(y['y'], 2), round(y['z'], 2)
-json.dump(dict(uzak=[HU, AU, 132, 2900], yolad=[[a, *(round(q, 2) for q in U((x, y))), round(zemin(*U((x, y))), 2)] for a, x, y in ek['yolad']], bolum=veri, yuvarlak=int((A[:, 5] == 0).sum()), kat=round(KAT, 4), yerler=yerler, merkez=m.MERKEZ, olcek=m.OLCEK, kx=m.KX, ky=m.KY, sy=0, en=W, boy=D, gen=GEN), open(kok / 'veri.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(dict(uzak=[HU, AU, 132, 2900], karo=[KARO, KPX, PAY], yolad=[[a, *(round(q, 2) for q in U((x, y))), round(zemin(*U((x, y))), 2)] for a, x, y in ek['yolad']], bolum=veri, yuvarlak=int((A[:, 5] == 0).sum()), kat=round(KAT, 4), yerler=yerler, merkez=m.MERKEZ, olcek=m.OLCEK, kx=m.KX, ky=m.KY, sy=0, en=W, boy=D, gen=GEN), open(kok / 'veri.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 [q.join() for q in sur]; assert not any(q.exitcode for q in sur), 'zemin resmi üretilemedi'
-print(f'bina {len(B)} ({len(bf)} üçgen), ağaç {len(A)} (iğne yapraklı {int(A[:, 5].sum())}, tek {len(sec)}), lamba {len(LL)}, araba {len(arac)}; gz {(kok/"kampus.bin.gz").stat().st_size//1024} KB, zemin {(kok/"zemin.webp").stat().st_size//1024}+{(kok/"cevre.webp").stat().st_size//1024} KB')
+print(f'bina {len(B)} ({len(bf)} üçgen), ağaç {len(A)} (iğne yapraklı {int(A[:, 5].sum())}, tek {len(sec)}), lamba {len(LL)}, araba {len(arac)}; gz {(kok/"kampus.bin.gz").stat().st_size//1024} KB, zemin {(kok/"zemin.webp").stat().st_size//1024}+{(kok/"cevre.webp").stat().st_size//1024} KB, yakın karolar {sum(p.stat().st_size for p in (kok/"yakin").iterdir())//1024} KB')
 print('binasız yer:', [y['k'] for y in yerler if not y['bina']])

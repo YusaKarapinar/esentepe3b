@@ -7,7 +7,7 @@ import denetle, surum
 class Denetim(unittest.TestCase):
     def setUp(s):
         g = tempfile.TemporaryDirectory(); s.addCleanup(g.cleanup); s.k = Path(g.name); (s.k / 'araclar').mkdir()
-        for d in ('araclar/yerler.txt', 'araclar/ek.json', 'araclar/silinen.txt', 'index.html', *surum.DOSYA): shutil.copy(KOK / d, s.k / d)
+        for d in ('araclar/yerler.txt', 'araclar/ek.json', 'araclar/silinen.txt', 'index.html', *surum.DOSYA): (s.k / d).parent.mkdir(parents=True, exist_ok=True); shutil.copy(KOK / d, s.k / d)
     def degis(s, d, a, b):
         p = s.k / d; m = p.read_text(encoding='utf-8'); s.assertIn(a, m); p.write_text(m.replace(a, b, 1), encoding='utf-8')
     def satir(s, ad): return next(q for q in (s.k / 'araclar/yerler.txt').read_text(encoding='utf-8').splitlines() if q.startswith(ad + '|'))

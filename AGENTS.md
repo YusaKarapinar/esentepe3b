@@ -20,9 +20,9 @@ Sakarya Üniversitesi Esentepe kampüsünün 3B haritası. Derleme adımı ve ç
 | Model ve zemin çizimi | `araclar/uret.py` |
 | Arayüz, kamera, arama | `uygulama.js`, `stil.css`, `index.html` |
 
-`kampus.bin`, `kampus.bin.gz`, `veri.json`, `zemin.webp`, `cevre.webp` üretilir, elle değiştirilmez. İlk üç satırdan biri değişince yeniden üret:
+`kampus.bin`, `kampus.bin.gz`, `veri.json`, `zemin.webp`, `cevre.webp`, `yakin/` (yaklaşınca inen zemin karoları) üretilir, elle değiştirilmez. İlk üç satırdan biri değişince yeniden üret:
 
-`uv run araclar/uret.py <maket klasörü>` (yaklaşık 35 sn)
+`uv run araclar/uret.py <maket klasörü>` (yaklaşık 45 sn)
 
 Maket klasörü depoda yok; Yuşa'nın bilgisayarında `~/Documents/SAU-Kampus-P1S`. Uydu görüntüleri ve fotoğraflar (`site-kaynak/`) başkalarının telifinde: bak ve ölç, bu depoya koyma.
 

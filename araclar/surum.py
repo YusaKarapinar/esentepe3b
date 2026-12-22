@@ -3,7 +3,7 @@ Dosya değişince numara da değişir, ziyaretçide eski dosya kalmaz. Commit ka
 import hashlib, re
 from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent
-DOSYA = ('uygulama.js', 'stil.css', 'veri.json', 'kampus.bin.gz', 'kampus.bin', 'zemin.webp', 'cevre.webp', 'paylasim.jpg')
+DOSYA = ('uygulama.js', 'stil.css', 'veri.json', 'kampus.bin.gz', 'kampus.bin', 'zemin.webp', 'cevre.webp', 'paylasim.jpg', *(f'yakin/{i}.webp' for i in range(16)))
 KALIP = re.compile(r'\?v=[0-9a-z]+(?=")')
 
 def hesapla(kok=KOK):
