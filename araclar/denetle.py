@@ -8,7 +8,7 @@ KOK = Path(__file__).resolve().parent.parent
 KAYNAK = {
     'sabis': 'SAÜ SABİS mekân listesi', 'osm': 'OpenStreetMap', 'plan': 'SAÜ 2018 yerleşim planı',
     'gmaps': 'Google Maps ekranına bakılarak elle girildi', 'uydu': 'uydu görüntüsü',
-    'foto': 'SAÜ tanıtım galerisi ya da Wikimedia Commons fotoğrafı', 'sanal': 'SAÜ 3D Sanal Kampüs ekran görüntüsü (2018)',
+    'foto': 'SAÜ tanıtım galerisi ya da Wikimedia Commons fotoğrafı', 'sanal': 'SAÜ 3D Sanal Kampüs modeline bakıldı (2018)',
     'rapor': 'kütüphane 2025 faaliyet raporu', 'yerinde': 'kampüste gözle görüldü', 'tahmin': 'doğrulanmadı',
 }
 
