@@ -8,9 +8,12 @@ Sakarya Üniversitesi Esentepe kampüsünün telefonda çalışan 3B haritası. 
 - Site modeli baskı maketinden ayrıdır: gerçek yol genişlikleri, çatı ve zemin renkleri, çevre arazi. Park etmiş arabalar temsilidir.
 - `maket/` içindeki dosya 3B yazıcı içindir (20 cm, Bambu Lab P1S). Henüz basılıp denenmedi.
 
+- Yayınlarken `index.html` içindeki `?v=` numaralarını artır, yoksa ziyaretçide eski dosya kalabilir.
+
 ## Kaynaklar
 
 - Harita verisi © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL. `veri.json` ve `kampus.bin` bu veriden türetildi ve ODbL ile paylaşılır.
 - Yükseklik: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018.
 - Ağaç yerleri, çatı ve zemin renkleri: Esri World Imagery üzerinden ölçüldü, görüntünün kendisi depoda yok. Bina adları: SAÜ SABİS mekân listesi ve 2018 yerleşim planı.
+- Cephe renkleri ve kat sayıları: SAÜ tanıtım galerisi, SAÜ 3D Sanal Kampüs görüntüleri ve Wikimedia Commons fotoğraflarına bakılarak girildi.
 - three.js (MIT), Open Sans (yazı tipi).

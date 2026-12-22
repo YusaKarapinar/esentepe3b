@@ -1,5 +1,6 @@
 # kısa-ad | x y (uydu pikseli) | tür | ad | açıklama | arama kelimeleri | eski (yalnız 2018 planında geçen bilgi)
-bilgisayar|325 765|fakulte|Bilgisayar ve Bilişim Bilimleri Fakültesi|Haşim Gürdamar Bloğu|bbf yazılım bilişim sistemleri|
+bilgisayar|325 765|fakulte|Bilgisayar ve Bilişim Bilimleri Fakültesi|Bilgisayar, Yazılım ve Bilişim Sistemleri Mühendisliği. Haşim Gürdamar Bloğu|bbf|
+ana-kapi|1413 564|ortak|Ana Giriş Kapısı|1. Ring Yolu|nizamiye giriş kapı|
 m1|679 745|fakulte|M1 Blok|Mühendislik Fakültesi|dekanlık gıda jeofizik|
 m2|732 769|fakulte|M2 Blok|Mühendislik Fakültesi|çevre mühendisliği|
 m3|708 806|fakulte|M3 Blok|Mühendislik Fakültesi derslikleri||

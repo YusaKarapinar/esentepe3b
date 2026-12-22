@@ -1,18 +1,19 @@
 'use strict';
+const SURUM = new URL(document.currentScript.src).search;      // index.html içindeki ?v= numarası: yayın değişince artır
 const T = THREE, $ = id => document.getElementById(id), gv = document.body, AZ = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TUR = { fakulte: 'Fakülteler', ortak: 'Ortak yerler', yeme: 'Yeme içme', idari: 'İdari birimler', enstitu: 'Enstitü ve araştırma', subu: 'SUBÜ (Uygulamalı Bilimler)', spor: 'Spor', ulasim: 'Duraklar', yurt: 'Yurtlar ve konutlar' };
 const kisit = (x, a, b) => Math.min(b, Math.max(a, x)), kar = (a, b, t) => a + (b - a) * t, yum = t => t * t * (3 - 2 * t);
 const sade = s => s.toLocaleLowerCase('tr').replace(/[ıİ]/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+ ]/g, ' ').replace(/\s+/g, ' ').trim();
 
 let V, sec = -1, kirli = true, dk = devicePixelRatio, konumNo = null, ben = null;
-const k = { a: -.35, b: .72, d: 520, x: 0, y: 0, z: 10 }, genel = () => innerHeight > innerWidth ? { a: -.12, b: .92, d: 330, x: 2, y: 8, z: 18 } : { a: -.3, b: .68, d: 370, x: 2, y: 2, z: 16 };
+const k = { a: -.35, b: .72, d: 520, x: 0, y: 0, z: 10 }, genel = () => innerHeight > innerWidth ? { a: -.12, b: .84, d: 330, x: 2, y: 8, z: 18 } : { a: -.3, b: .56, d: 370, x: 2, y: 2, z: 16 };
 
 /* ---------- sahne ---------- */
 let r;
 try { r = new T.WebGLRenderer({ canvas: $('sahne'), antialias: true, alpha: true, powerPreference: 'high-performance' }); }
 catch { $('durum').textContent = 'Bu cihaz 3B görüntüyü açamadı. Başka bir tarayıcı dene.'; throw new Error('WebGL yok'); }
 r.toneMapping = T.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
-const sahne = new T.Scene(), kam = new T.PerspectiveCamera(26, 1, 15, 2400), isin = new T.Raycaster(), P = new T.Vector3();
+const sahne = new T.Scene(), kam = new T.PerspectiveCamera(26, 1, 15, 9000), isin = new T.Raycaster(), P = new T.Vector3();
 const gok = new T.HemisphereLight(0xffffff, 0xb8b0a0, 1), gunes = new T.DirectionalLight(0xffffff, 2);
 gunes.castShadow = true; Object.assign(gunes.shadow.camera, { left: -150, right: 150, bottom: -150, top: 150, near: 5, far: 700 });
 const kucukEkran = Math.min(screen.width, screen.height) < 700; gunes.shadow.mapSize.setScalar(kucukEkran ? 2048 : 4096); gunes.shadow.normalBias = .14; gunes.shadow.bias = -.0004;
@@ -37,7 +38,7 @@ function yama(m, ek = {}) {
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + (ek.renk || ''))
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (ek.yon || ''))
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (ek.isima || ''))
-      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,uPus,smoothstep(80.,185.,length(vK.xy))*.85);' + (ek.son || ''));
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,uPus,1.-exp(-pow(length(vK.xy)/1500.,1.35)));' + (ek.son || ''));
   };
   return m;
 }
@@ -60,17 +61,17 @@ const agacMalzeme = () => yama(new T.MeshStandardMaterial({ roughness: 1 }), {
 const binaMalzeme = kat => yama(new T.MeshStandardMaterial({ color: 0xffffff, roughness: .85, flatShading: true }), {
   kt: 'attribute float aUst;attribute float aYer;attribute vec3 aCati;attribute vec3 aDuvar;attribute float aStil;attribute float aAci;varying float vA;varying vec3 vD;varying float vS;varying float vU;varying float vY;varying vec3 vC;', kk: 'vA=aAci;vD=aDuvar;vS=aStil;vU=aUst;vY=aYer;vC=aCati;',
   pt: 'varying float vA;varying vec3 vD;varying float vS;varying float vU;varying float vY;varying vec3 vC;',
-  renk: `vec3 yn=normalize(cross(dFdx(vK),dFdy(vK)));float isik=0.;
+  renk: `vec3 yn=normalize(cross(dFdx(vK),dFdy(vK)));float isik=0.,mavi=step(3.5,vS)*step(vS,4.5)*uGece*step(yn.z,.2);
     if(yn.z>.35)diffuseColor.rgb=vC*(.92+.16*gur(vK.xy*2.2));
     else if(vU<-90.)diffuseColor.rgb=vC;
     else if(abs(yn.z)<.3){
-      float b1=step(.5,vS)*step(vS,1.5),b2=step(1.5,vS)*step(vS,2.5),b3=step(2.5,vS);
-      diffuseColor.rgb=vD*(.95+.08*h2(vec2(vY,floor(vU*3.))));
+      float b1=step(.5,vS)*step(vS,1.5),b2=step(1.5,vS)*step(vS,2.5),b3=step(2.5,vS)*step(vS,3.5);
+      diffuseColor.rgb=mix(vec3(dot(vD,vec3(.3,.59,.11))),vD,.72)*1.16*(.96+.06*h2(vec2(vY,floor(vU*3.))));
       vec2 w=vec2(dot(vK.xy,vec2(-sin(vA),cos(vA)))/mix(.52,1.02,b3),(vU-vK.z-mix(.24,.05,b1))/${kat.toFixed(4)});
       vec2 f=fract(w),c=floor(w);float ince=max(fwidth(w.x),fwidth(w.y)),uz=smoothstep(.3,.8,ince);
       float cam=mix(step(.16,f.x)*step(f.x,.84)*step(.2,f.y)*step(f.y,.74),.37,uz);
       cam=mix(cam,mix(step(.07,f.x)*step(.06,f.y),.86,uz),b1);cam=mix(cam,mix(step(.26,f.y)*step(f.y,.66),.4,uz),b2);
-      cam=mix(cam,mix(step(.13,f.x)*step(f.x,.87)*step(.1,f.y)*step(f.y,.84),.58,uz),b3);cam*=step(0.,w.y);
+      cam=mix(cam,mix(step(.13,f.x)*step(f.x,.87)*step(.1,f.y)*step(f.y,.84),.58,uz),b3);cam*=step(0.,w.y)*step(vS,3.5);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.83,.77),step(w.y,0.)*step(vD.g,vD.r*.55));
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.09,.09),b3*(1.-uz)*step(0.,w.y)*step(.1,f.y)*step(f.y,.84)*(1.-step(.13,f.x)*step(f.x,.87)));
       float r1=h2(c+floor(vA*3.+.2)+floor(vY+.5)*3.1),yanik=mix(step(mix(.55,.12,b3),r1),mix(.45,.85,b3),uz);
@@ -81,19 +82,19 @@ const binaMalzeme = kat => yama(new T.MeshStandardMaterial({ color: 0xffffff, ro
     }
     float secili=step(.5,uSec)*step(abs(vY-uSec),.5);
     diffuseColor.rgb=mix(diffuseColor.rgb,uVurgu,secili*(yn.z>.35?.8:.4));`,
-  isima: 'totalEmissiveRadiance+=vec3(1.,.66,.3)*isik*2.+uVurgu*secili*(.12+uGece*.4);',
+  isima: 'totalEmissiveRadiance+=vec3(.12,.42,1.)*mavi*1.5+vec3(1.,.66,.3)*isik*2.+uVurgu*secili*(.12+uGece*.4);',
 });
 
 async function yukle() {
   const resim = u => new Promise((ok, h) => new T.TextureLoader().load(u, x => { x.colorSpace = T.SRGBColorSpace; x.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); ok(x); }, undefined, h));
-  const ic = resim('zemin.webp'), dis = resim('cevre.webp'); ic.catch(() => 0); dis.catch(() => 0);
-  const veriSoz = fetch('veri.json').then(c => { if (!c.ok) throw 0; return c.json(); });
+  const ic = resim('zemin.webp' + SURUM), dis = resim('cevre.webp' + SURUM); ic.catch(() => 0); dis.catch(() => 0);
+  const veriSoz = fetch('veri.json' + SURUM).then(c => { if (!c.ok) throw 0; return c.json(); });
   const al = async u => { const c = await fetch(u); if (!c.ok) throw 0; return c; };
   let ham;
   if (window.DecompressionStream) {
-    const g = await (await al('kampus.bin.gz')).arrayBuffer(), b = new Uint8Array(g);
+    const g = await (await al('kampus.bin.gz' + SURUM)).arrayBuffer(), b = new Uint8Array(g);
     ham = b[0] == 31 && b[1] == 139 ? await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : g;
-  } else ham = await (await al('kampus.bin')).arrayBuffer();
+  } else ham = await (await al('kampus.bin' + SURUM)).arrayBuffer();
   V = await veriSoz;
   const D = {}, S = { u1: Uint8Array, u2: Uint16Array, u4: Uint32Array };
   for (const n in V.bolum) { const [t, o, s] = V.bolum[n]; D[n] = new S[t](ham, o, s); }
@@ -101,6 +102,13 @@ async function yukle() {
   const geo = (v, f) => { const g = new T.BufferGeometry(); g.setAttribute('position', konum(v)); g.setIndex(new T.BufferAttribute(f, 1)); g.computeVertexNormals(); return g; };
   const ekle = m => { m.castShadow = m.receiveShadow = true; sahne.add(m); return m; };
   zeminMesh = new T.Mesh(geo(D.zv, D.zf), zeminMalzeme(await ic, await dis)); zeminMesh.receiveShadow = true; sahne.add(zeminMesh);
+  // uzak arazi: Sapanca Gölü ve dağlar
+  { const [hu, au, r0, r1] = V.uzak, p = new Float32Array(hu * au * 3), rk = new Float32Array(hu * au * 3), su = new Float32Array(hu * au), ix = [], c = new T.Color();
+    for (let i = 0; i < hu; i++) for (let j = 0; j < au; j++) { const n = i * au + j, q = r0 * (r1 / r0) ** (i / (hu - 1)), a = j / au * 2 * Math.PI; p.set([q * Math.cos(a), q * Math.sin(a), D.uz[n] / 50 - 40], n * 3); c.setRGB(D.uc[n * 4] / 255, D.uc[n * 4 + 1] / 255, D.uc[n * 4 + 2] / 255, T.SRGBColorSpace).toArray(rk, n * 3); su[n] = D.uc[n * 4 + 3] / 255; if (i < hu - 1) { const m = i * au + (j + 1) % au; ix.push(n, n + au, m + au, n, m + au, m); } }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('aRenk', new T.BufferAttribute(rk, 3)); g.setAttribute('aSu', new T.BufferAttribute(su, 1)); g.setIndex(ix); g.computeVertexNormals();
+    sahne.add(new T.Mesh(g, yama(new T.MeshStandardMaterial({ roughness: 1, side: T.DoubleSide }), { kt: 'attribute vec3 aRenk;attribute float aSu;varying vec3 vR;varying float vW;', kk: 'vR=aRenk;vW=aSu;', pt: 'varying vec3 vR;varying float vW;',
+      renk: 'float su=smoothstep(.485,.515,vW);vec2 tr=mat2(.86,.5,-.5,.86)*vK.xy/vec2(11.,6.5);float ta=h2(floor(tr))*step(vK.z,14.);vec3 yer=vR*(.7+.3*gur(vK.xy*.12)+.3*gur(vK.xy*.9))*mix(vec3(1.),mix(vec3(1.12,1.04,.86),vec3(.8,.95,.76),ta),.75*step(vK.z,14.));diffuseColor.rgb=mix(yer,mix(vec3(.05,.16,.24),uGok*.7,.45)*(.95+.1*gur(vK.xy*vec2(.02,.08))),su);', yon: 'normal=normalize(mix(normal,(viewMatrix*vec4(0.,0.,1.,0.)).xyz,su));',
+      isima: 'float ev=h2(floor(vK.xy*.35));totalEmissiveRadiance+=vec3(1.,.68,.34)*step(.965,ev)*(1.-su)*uGece*step(vK.z,8.)*smoothstep(1.3,.2,length(fract(vK.xy*.35)*4.-2.))*.9;' }))); }
   const bg = geo(D.bv, D.bf), nb = D.bu.length, cati = new Float32Array(nb * 3), c = new T.Color(), ust = Float32Array.from(D.bu, x => x ? x / 150 - 40 : -99);
   for (let i = 0; i < nb; i++) c.setRGB(D.br[i * 3] / 255, D.br[i * 3 + 1] / 255, D.br[i * 3 + 2] / 255, T.SRGBColorSpace).toArray(cati, i * 3);
   const dv = new Float32Array(nb * 3), st = new Float32Array(nb); for (let i = 0; i < nb; i++) { c.setRGB(D.bd[i * 4] / 255, D.bd[i * 4 + 1] / 255, D.bd[i * 4 + 2] / 255, T.SRGBColorSpace).toArray(dv, i * 3); st[i] = D.bd[i * 4 + 3]; }
@@ -177,7 +185,7 @@ function kamera() {
   kam.updateMatrixWorld();
   const u = Math.round(h / 2 - Math.tan(k.b) / Math.tan(kam.fov * Math.PI / 360) * h / 2 - (dar() ? kayma : 0)); if (u != ufuk) gv.style.setProperty('--uf', Math.max(-3 * h, ufuk = u) + 'px');
 }
-function sinirla() { k.x = kisit(k.x, -100, 100); k.y = kisit(k.y, -92, 92); k.b = kisit(k.b, .12, 1.54); k.d = kisit(k.d, 45, 520); }
+function sinirla() { k.x = kisit(k.x, -100, 114); k.y = kisit(k.y, -92, 92); k.b = kisit(k.b, .12, 1.54); k.d = kisit(k.d, 45, 520); }
 function uc(h, ms = 900, bitti) {
   const b = { ...k }, no = ++ucus, t0 = performance.now(); let da = (h.a ?? k.a) - k.a; da = Math.atan2(Math.sin(da), Math.cos(da));
   const son = { ...b, ...h, a: b.a + da }; if (AZ) { Object.assign(k, son); kirli = true; bitti?.(); return; }
@@ -233,7 +241,7 @@ function etiketKur() {
   $('etiketler').append(benE); document.fonts.ready.then(() => { E.forEach(q => q.g = 0); kirli = true; });
 }
 function izdus(x, y, z) { P.set(x, y, z).project(kam); return [(P.x + 1) * innerWidth / 2, (1 - P.y) * innerHeight / 2]; }
-const KUCUK = new Set(['yeme', 'spor', 'enstitu', 'yurt', 'ulasim']);
+const KUCUK = new Set(['yeme', 'spor', 'enstitu', 'yurt', 'ulasim']), KUCUKYER = new Set(['trugo', 'manzara', 'otopark-insan', 'ptt', 'atm', 'osym', 'isitma', 'basimevi', 'genc-ofis', 'kampus-hotel']);
 function etiketle() {
   const w = innerWidth, h = innerHeight, dolu = ['bul', 'kart', 'araclar', 'hakkindaac'].map(i => $(i).getBoundingClientRect()).filter(b => b.width).map(b => [b.left, b.top, b.right, b.bottom]), yakin = k.d < 240, sira = V.yerler.map((_, i) => i); if (sec >= 0) { sira.splice(sec, 1); sira.unshift(sec); }
   for (const n of sira) {
@@ -241,7 +249,7 @@ function etiketle() {
     if (dis) { u.e.style.display = 'none'; continue; }
     u.e.style.display = ''; u.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     if (!u.g) { u.e.classList.remove('nokta'); u.g = u.s.offsetWidth || 120; }
-    const g = u.g / 2 + 4, a = [x - g, y - 34, x + g, y - 3], kucuk = !s && !yakin && KUCUK.has(q.t), cak = !s && (kucuk || a[0] < 0 || a[2] > w || dolu.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]));
+    const g = u.g / 2 + 4, a = [x - g, y - 34, x + g, y - 3], kucuk = !s && !yakin && (KUCUK.has(q.t) || KUCUKYER.has(q.k)), cak = !s && (kucuk || a[0] < 0 || a[2] > w || dolu.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]));
     u.e.classList.toggle('sec', s); u.e.classList.toggle('nokta', cak); u.e.classList.toggle('ufak', kucuk); if (!cak) dolu.push(a);
   }
   V.yolad.forEach(([, X, Y, Z], i) => { const [x, y] = izdus(X, Y, Z), e = YA[i], a = [x - 52, y - 9, x + 52, y + 9], g = k.d < 300 && a[0] > 0 && a[2] < w && y > 0 && y < h && !dolu.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]); e.style.display = g ? '' : 'none'; if (g) { dolu.push(a); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; } });
@@ -334,8 +342,8 @@ yukle().then(() => {
   boyut(); isikla(); etiketKur(); setInterval(() => tema == 'simdi' && isikla(), 60000);
   if (n >= 0 || AZ || s.has('tursuz')) { gv.classList.remove('tur'); Object.assign(k, genel()); if (n >= 0) secim(n, true); }
   else {
-    $('durum').textContent = 'Fakülteni, dersliğini, kantinini bul'; $('gec').hidden = false; Object.assign(k, { a: -1.5, b: .2, d: 150, x: 5, y: 28, z: 20 }); sinirla();
-    const no = ucus; setTimeout(() => { if (no == ucus) uc({ a: -.85, b: .33, d: 170, x: 0, y: 28, z: 20 }, 3200, () => uc(genel(), 3000, turBitir)); }, 350);
+    $('durum').textContent = 'Fakülteni, dersliğini, kantinini bul'; $('gec').hidden = false; Object.assign(k, { a: 3.35, b: .15, d: 175, x: 0, y: 12, z: 22 }); sinirla();
+    const no = ucus; setTimeout(() => { if (no == ucus) uc({ a: 2.2, b: .24, d: 165, x: 0, y: 18, z: 21 }, 3600, () => uc(genel(), 3000, turBitir)); }, 350);
   }
   requestAnimationFrame(dongu); window.HAZIR = true;
 }).catch(h => { console.error(h); $('durum').textContent = 'Kampüs yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'; });

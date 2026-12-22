@@ -7,10 +7,11 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter, map_coordinates, maximum_filter, distance_transform_edt
 from scipy.spatial import cKDTree
 from shapely.geometry import Point, MultiPoint, Polygon, LineString, box
-from shapely.ops import voronoi_diagram, unary_union
+from shapely.ops import voronoi_diagram, unary_union, polygonize
 from manifold3d import Manifold as M
 kok = Path(__file__).parent.parent; maket = Path(sys.argv[1]).resolve(); sys.path.insert(0, str(maket))
 import model as m
+topla = m.topla
 SY = m.SERIT / 2; W, D = m.W, m.D; harita = m.harita; BINA = 1.25; KAT = 3.6 * BINA / m.OLCEK
 rng = np.random.default_rng(54); ek = json.load(open(kok / 'araclar/ek.json')); ek0 = m.ek; U = m.uydu
 uydu = np.asarray(Image.open(sys.argv[2]).convert('RGB')).astype(float)
@@ -27,6 +28,7 @@ ZG = m.TABAN + (gaussian_filter(ZG, 25 / m.OLCEK, mode='nearest') - m.H.min()) /
 def zemin(x, y):
     r = map_coordinates(ZG, [np.atleast_1d(y) + GEN + 4, np.atleast_1d(x) + GEN + 4], order=1, mode='nearest'); return r if np.ndim(x) else float(r[0])
 genis = Point(0, 0).buffer(150)
+renk0 = lambda h: np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float)
 def ucgen(q): o = q.to_mesh(); return np.asarray(o.vert_properties)[:, :3].astype(float), np.asarray(o.tri_verts)
 def sik(v, f): u, i = np.unique(f, return_inverse=True); return v[u], i.reshape(-1, 3)
 def normal(v, f): n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
@@ -42,12 +44,17 @@ assert len({y['k'] for y in yerler}) == len(yerler)
 # ---------- binalar ----------
 ham = [(m.alan(e), e['tags']) for e in m.veri if e['type'] != 'node' and 'building' in e.get('tags', {}) and e['tags']['building'] != 'construction']
 ham += [(cok(b['p']), {**b, 'building': b.get('building', 'ek')}) for b in ek0['bina'] + ek['bina']]
+# farklı yükseklikte bölümleri olan binalar
+for b in ek['bol']:
+    i = next(i for i, (g, t) in enumerate(ham) if g.distance(Point(U(b['n']))) < .4); g, t = ham.pop(i)
+    for p in b['p']: q = cok(p); ham += [(x, t) for x in m.polys(g.intersection(q))]; g = g.difference(q)
+    ham += [(x, t) for x in m.polys(g)]
 egik = [Point(U(p)) for p in ek['cati']]; B = []
 for g, t in ham:
     tam = g.area; g = g.intersection(genis)
     if g.area < .55 or g.area < .5 * tam or ('building:levels' not in t and t['building'] != 'ek' and any(g.distance(Point(U(p))) < .3 for p in ek['sil'])): continue
-    for px, py, kt in ek['kat']:                              # kaynağı belli kat sayıları (kütüphane: 2025 faaliyet raporu)
-        if g.contains(Point(U((px, py)))): t = {**t, 'm': kt * 3.6 + 1}
+    cep = next((c for c in ek['cephe'] if g.buffer(.12).contains(Point(U(c[:2])))), None)      # fotoğraftan okunan cephe ve kat
+    if cep and cep[4]: t = {**t, 'm': cep[4] * 3.6 + 1}
     g = sh.simplify(g, .03); g = g if t['building'] == 'mosque' else max(m.polys(g), key=lambda p: p.area); ic = g.buffer(-.25); ic = ic if ic.area > .3 else g
     a, b, c, d = ic.bounds; X, Y = np.meshgrid(np.arange(a, c, .15), np.arange(b, d, .15)); o = sh.contains_xy(ic, X, Y)
     r = np.array([np.median(ornek(uydu[..., i], X[o], Y[o])) for i in range(3)]) if o.sum() else np.array([190, 185, 175])
@@ -64,11 +71,11 @@ for g, t in ham:
     else:
         s = m.prizma(g, alt, ust); i = g.buffer(-.22, join_style=2)
         if t['building'] != 'mosque' and i.area > .8: s = s - m.prizma(i, ust - .16, ust + 1)
-    dv = next(((c, st) for px, py, c, st in ek['cephe'] if g.buffer(.15).contains(Point(U((px, py))))), ('f6f2e8', 0))
-    B.append(dict(dv=dv, g=g, s=s, r=r, ust=ust, pen=t['building'] not in ('mosque', 'tribun'), cami=t['building'] == 'mosque'))
+    dv = (cep[2], cep[3]) if cep else ('e9dfc6', 5) if t['building'] == 'mosque' else ('f6f2e8', 0)
+    B.append(dict(dv=dv, g=g, s=s, r=r, ust=ust, pen=t['building'] != 'tribun', cami=t['building'] == 'mosque'))
 def kubbe(x, y, r, z0, renk, basik=.9, boyun=0): return dict(g=Point(x, y).buffer(r), s=M.cylinder(max(boyun, .05) + .3, r, r, 40).translate((x, y, z0 - .3)) + M.sphere(r, 40).scale((1, 1, basik)).translate((x, y, z0 + boyun)), r=np.array(renk, float), ust=z0, pen=False, cami=False)
 cx, cy = U((938, 576)); cz = zemin(cx, cy); hr = cok([(919, 577), (951, 562), (960, 580), (928, 597)]); gri = [196, 203, 206]
-B.append(dict(g=hr, s=m.prizma(hr, cz - .5, cz + 2.3), r=np.array(gri, float), ust=cz + 2.3, pen=False, cami=True)); B.append({**kubbe(cx, cy, 1.75, cz + 2.3, gri, .95, .45), 'cami': True})
+B.append(dict(dv=('e9dfc6', 5), g=hr, s=m.prizma(hr, cz - .5, cz + 2.3), r=np.array(gri, float), ust=cz + 2.3, pen=True, cami=True)); B.append({**kubbe(cx, cy, 1.75, cz + 2.3, gri, .95, .45), 'cami': True})
 cami = next(b for b in B if b['cami']); l = max(m.polys(cami['g']), key=lambda p: p.area).exterior      # revak kubbeleri: dış duvarın 0,42 mm içinde
 rk = cami['g'].buffer(-.3); koyulan = []
 for d in np.arange(0, l.length, .95):
@@ -76,9 +83,18 @@ for d in np.arange(0, l.length, .95):
     for s in (1, -1):
         c = Point(p.x - v_[1] * .46 * s, p.y + v_[0] * .46 * s)
         if rk.contains(c) and hr.distance(c) > .4 and all(c.distance(o) > .8 for o in koyulan): koyulan.append(c); B.append({**kubbe(c.x, c.y, .34, cami['ust'], gri, .8), 'cami': True})
+for p in ek['minare']:
+    x, y = U(p); z0 = zemin(x, y); s = M.cylinder(5.4, .2, .17, 14).translate((x, y, z0 - .3)) + M.cylinder(1.9, .19, .015, 14).translate((x, y, z0 + 5.1)) + M.cylinder(.5, .3, .26, 14).translate((x, y, z0 - .1))
+    for h_ in (2.6, 4.0): s = s + M.cylinder(.2, .19, .31, 14).translate((x, y, z0 + h_))
+    B.append(dict(dv=('ece9e2', 4), g=Point(x, y).buffer(.3), s=s, r=np.array(gri, float), ust=z0 + 7, pen=True, cami=True))
 for px, py, r, renk, bas in ek['kubbe']:
     x, y = U((px, py)); r = r * .1658; alt = max([b['ust'] for b in B if b['g'].contains(Point(x, y))] or [zemin(x, y)]); yer = alt == zemin(x, y)
     B.append(kubbe(x, y, r, alt, [int(renk[i:i + 2], 16) for i in (0, 2, 4)], bas, 1.6 if yer else .1))
+# ana giriş kapısı: yola dik üç kule ve üstünde kiriş
+kp = Point(U(ek['kapi'])); yl = min((LineString([m.xy(p['lat'], p['lon']) for p in e['geometry']]) for e in m.veri if e.get('tags', {}).get('highway') in ('trunk', 'primary', 'secondary', 'tertiary')), key=lambda l: l.distance(kp))
+t_ = yl.project(kp); a, b = yl.interpolate(t_ - .5), yl.interpolate(t_ + .5); yon = math.degrees(math.atan2(b.y - a.y, b.x - a.x)); kg = zemin(kp.x, kp.y)
+kut = lambda w, d, z0, z1, kay: M.cube((w, d, z1 - z0)).translate((-w / 2, kay - d / 2, z0)).rotate((0, 0, yon)).translate((kp.x, kp.y, kg))
+B.append(dict(g=kp.buffer(.4), s=topla([kut(.7, .75, -.6, 2.3, q) for q in (-2.6, 0, 2.6)] + [kut(.45, 5.4, 1.35, 1.8, 0)]), r=np.array([214, 204, 186], float), ust=kg + 2.3, pen=False, cami=False))
 izler = unary_union([b['g'] for b in B])
 KUC = ('atm', 'ptt', 'coffy', 'lumo', 'ala-cafe', 'ford-otosan', 'merkez-kantin', 'bilgisayar-lab'); kucuk = {}; bag = {}; sekil = [b['g'] for b in B]
 for n, y in enumerate(yerler):
@@ -120,6 +136,7 @@ for e in m.veri:
     elif t.get('leisure') == 'pitch': saha.append(m.alan(e))
 otopark += [cok(p) for p in ek0['otopark'] + ek['otopark']]; yolg = unary_union([g for g, _, _ in yollar]); stad = m.pist[0]; hx, hy = U((909, 826)); h = Point(hx, hy)
 def dik(g): k = np.asarray(g.minimum_rotated_rectangle.exterior.coords)[:4]; return np.roll(k, -1, 0) if np.hypot(*(k[1] - k[0])) < np.hypot(*(k[2] - k[1])) else k     # k0-k1 uzun kenar
+gol = unary_union([p for e in m.veri if e.get('tags', {}).get('name') == 'Sapanca Gölü' for p in polygonize(unary_union([LineString([m.xy(q['lat'], q['lon']) for q in w['geometry']]) for w in e['members'] if w['role'] == 'outer']))]).buffer(0)
 k = dik(stad); u = (k[1] - k[0]) / np.hypot(*(k[1] - k[0])); c = k.mean(0); L_, H_ = np.hypot(*(k[1] - k[0])), np.hypot(*(k[3] - k[0]))
 def kap(b): return LineString([stc - u * (L_ - H_) / 2, stc + u * (L_ - H_) / 2]).buffer(H_ / 2 - b)      # stadyum kapsülü
 stc = c
@@ -146,6 +163,7 @@ def zemin_resmi(gw, gh, PX, SS, kaynak):
             elif not p.is_empty: cz_.polygon(nk(p.exterior.coords), fill='#' + r)
     def cizgi(l, r, w): cz_.line(nk(l.coords), fill='#' + r, width=max(1, round(w * PX * SS)), joint='curve')
     for p in ek['beton']: boya(cok(p), 'c3beb0')
+    boya(gol.intersection(box(-GEN, -GEN, GEN, GEN)), '4f7f9c')
     for p in otopark: boya(p.buffer(.06), 'd9d5c9'); boya(p, 'a5a49e')
     for g, l, hw in yaya:
         if hw != 'track' and hw != 'path': boya(g.buffer(.05), 'e6ddca')
@@ -166,10 +184,26 @@ def zemin_resmi(gw, gh, PX, SS, kaynak):
     def cizgili(k, renk_, cz='f3f3ec', yuv=.12, w=.07):
         f = lambda a, b: (k[0] + (k[1] - k[0]) * a + (k[3] - k[0]) * b); boya(Polygon(k), renk_); u, v = np.hypot(*(k[1] - k[0])), np.hypot(*(k[3] - k[0])); p, q = .35 / u, .35 / v
         cizgi(LineString([f(p, q), f(1 - p, q), f(1 - p, 1 - q), f(p, 1 - q), f(p, q)]), cz, w); cizgi(LineString([f(.5, q), f(.5, 1 - q)]), cz, w); c = Point(f(.5, .5)); cizgi(LineString(c.buffer(v * yuv).exterior.coords), cz, w); return f
+    def kort(g, tip):
+        k = dik(g); f = lambda a, b: k[0] + (k[1] - k[0]) * a + (k[3] - k[0]) * b; dq = lambda a, b, c, d: [f(a, b), f(c, b), f(c, d), f(a, d), f(a, b)]
+        boya(Polygon(k).buffer(.12), 'a4544f' if tip != 'kirmizi' else 'b9402c'); ls = lambda *p: cizgi(LineString(p), 'f3f3ec', .055)
+        if tip == 'tenis': boya(Polygon(dq(.17, .2, .83, .8)), '5c9a72'); ls(*dq(.17, .2, .83, .8)); ls(*dq(.32, .28, .68, .72)); ls(f(.32, .5), f(.68, .5)); ls(f(.5, .16), f(.5, .84))
+        else:
+            if tip == 'basket': boya(Polygon(dq(.05, .08, .95, .92)), '6b9f76')
+            ls(*dq(.05, .08, .95, .92)); ls(f(.5, .08), f(.5, .92)); o = Point(f(.5, .5)); cizgi(LineString(o.buffer(.26).exterior.coords), 'f3f3ec', .055)
+            for a, b in ((.05, .24), (.76, .95)): ls(*dq(a, .36, b, .64))
     for g in saha + [cok(p) for p in ek['saha']]:
         if g.distance(stad) < .1: continue
         c = g.buffer(-.3).centroid; a, b = np.meshgrid(np.linspace(-1, 1, 7), np.linspace(-1, 1, 7)); r = [np.median(ornek(uydu[..., i], c.x + a, c.y + b)) for i in range(3)]
-        cizgili(dik(g), 'b5543f' if r[0] > r[1] * 1.12 else '4d9160' if r[1] > r[0] * 1.0 else '6d9a72')
+        tip = next((t for x, y, t in ek['kort'] if g.buffer(.1).contains(Point(U((x, y))))), None)
+        if tip: kort(g, tip)
+        else: cizgili(dik(g), '46904a' if r[1] > r[0] else '5d9a62')
+    # helikopter pisti: iki daire ve H
+    k = np.array([U(p) for p in ((709, 642), (772, 672), (748, 714), (692, 684))]); a, b = k[1] - k[0], k[3] - k[0]; ua, ub = a / np.hypot(*a), b / np.hypot(*b)
+    for s in (.27, .72):
+        c = k[0] + a * s + b * .5 + (k[2] - k[1] - b) * s * .5; cizgi(LineString(Point(c).buffer(np.hypot(*b) * .36).exterior.coords), 'f2f0ea', .1); w = .55
+        for q in (-1, 1): cizgi(LineString([c + ua * w * .6 * q - ub * w, c + ua * w * .6 * q + ub * w]), 'f2f0ea', .13)
+        cizgi(LineString([c - ua * w * .6, c + ua * w * .6]), 'f2f0ea', .13)
     # stadyum: kapsül biçimli pist, çizgili saha
     c = stc
     boya(kap(-.9), 'cbc7bb'); boya(kap(0), 'bd5f48')
@@ -233,16 +267,24 @@ for g, l, hw in yollar:
     for d in np.arange(2.5, l.length, 5.5):
         p = l.interpolate(d)
         if harita.buffer(6).contains(p) and all((p.x - a) ** 2 + (p.y - b) ** 2 > 14 for a, b, _ in LL): LL.append((p.x, p.y, zemin(p.x, p.y)))
+# ---------- uzak arazi: göl ve dağlar ----------
+q = np.load(maket / 'veri/uzak.npz'); HU, AU = 84, 288; rr = 132 * (2900 / 132) ** (np.arange(HU) / (HU - 1)); aa = np.arange(AU) / AU * 2 * math.pi; RR_, AA = np.meshgrid(rr, aa, indexing='ij'); ux, uy = (RR_ * np.cos(AA)).ravel(), (RR_ * np.sin(AA)).ravel()
+la, lo = m.MERKEZ[0] + uy * m.OLCEK / m.KY, m.MERKEZ[1] + ux * m.OLCEK / m.KX; ko = [(q['lat0'] - la) / q['adim'], (lo - q['lon0']) / q['adim']]
+h1, h2 = [map_coordinates(gaussian_filter(q['z'], s), ko, order=1, mode='nearest') for s in (1.2, 5)]; t = np.clip((RR_.ravel() - 300) / 1200, 0, 1); uh = h1 * (1 - t) + h2 * t
+sh.prepare(gol); d_ = np.array([gol.boundary.distance(Point(x, y)) for x, y in zip(ux, uy)]); ici = sh.contains_xy(gol, ux, uy); d_ = np.where(ici, d_, -d_); uh = np.where(ici, 29.5, np.maximum(uh, 30.5))
+uz = m.TABAN + (uh - m.H.min()) / m.OLCEK - np.clip((215 - RR_.ravel()) / 30, 0, 1) * 2.2      # yakın arazinin altında kalsın
+gz2 = gaussian_filter(np.random.default_rng(3).normal(size=(HU, AU)), (1.2, 2), mode=('nearest', 'wrap')).ravel() * 3; or_ = np.clip((uh - 70) / 160 + gz2 * .5, 0, 1)[:, None]; ova = np.clip(.5 + gz2[:, None], 0, 1)
+uc = (renk0('93a062') * ova + renk0('b0a877') * (1 - ova)) * (1 - or_) + renk0('4d6a3c') * or_
 # ---------- yaz ----------
 parca, veri = [], {}
 def koy(ad, a, tip):
     a = np.ascontiguousarray(a, dtype=tip); veri[ad] = [tip[1:], sum(len(p) for p in parca), a.size]; parca.append(a.tobytes() + b'\0' * (-a.nbytes % 4))
 konum = lambda v: np.round((v + [210, 210, 40]) * 150)
 for ad, v, f in (('z', zv, zf), ('b', bv, bf)): koy(ad + 'v', konum(v), '<u2'); koy(ad + 'f', f, '<u4')
-koy('bu', np.where(bu != 0, np.round((bu + 40) * 150), 0), '<u2'); koy('bb', bb, '<u1'); koy('br', br, '<u1'); koy('bd', np.vstack(DD), '<u1'); koy('ba', np.concatenate(AC), '<u2'); koy('ag', np.c_[konum(A[:, :3]), A[:, 3:5]], '<u2'); koy('la', konum(np.array(LL)), '<u2'); C_ = np.array(arac); koy('ar', np.c_[konum(C_[:, :3]), C_[:, 3:]], '<u2')
+koy('bu', np.where(bu != 0, np.round((bu + 40) * 150), 0), '<u2'); koy('bb', bb, '<u1'); koy('br', br, '<u1'); koy('bd', np.vstack(DD), '<u1'); koy('ba', np.concatenate(AC), '<u2'); koy('ag', np.c_[konum(A[:, :3]), A[:, 3:5]], '<u2'); koy('uz', np.round((uz + 40) * 50), '<u2'); koy('uc', np.c_[uc, np.clip(128 + d_ * 6, 0, 255)], '<u1'); koy('la', konum(np.array(LL)), '<u2'); C_ = np.array(arac); koy('ar', np.c_[konum(C_[:, :3]), C_[:, 3:]], '<u2')
 ham = b''.join(parca); (kok / 'kampus.bin').write_bytes(ham); (kok / 'kampus.bin.gz').write_bytes(gzip.compress(ham, 9, mtime=0))
 for y in yerler: y['x'], y['y'], y['z'] = round(y['x'], 2), round(y['y'], 2), round(y['z'], 2)
-json.dump(dict(yolad=[[a, *(round(q, 2) for q in U((x, y))), round(zemin(*U((x, y))), 2)] for a, x, y in ek['yolad']], bolum=veri, yuvarlak=int((A[:, 5] == 0).sum()), kat=round(KAT, 4), yerler=yerler, merkez=m.MERKEZ, olcek=m.OLCEK, kx=m.KX, ky=m.KY, sy=0, en=W, boy=D, gen=GEN), open(kok / 'veri.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(dict(uzak=[HU, AU, 132, 2900], yolad=[[a, *(round(q, 2) for q in U((x, y))), round(zemin(*U((x, y))), 2)] for a, x, y in ek['yolad']], bolum=veri, yuvarlak=int((A[:, 5] == 0).sum()), kat=round(KAT, 4), yerler=yerler, merkez=m.MERKEZ, olcek=m.OLCEK, kx=m.KX, ky=m.KY, sy=0, en=W, boy=D, gen=GEN), open(kok / 'veri.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 [q.join() for q in sur]; assert not any(q.exitcode for q in sur), 'zemin resmi üretilemedi'
 print(f'bina {len(B)} ({len(bf)} üçgen), ağaç {len(A)} (iğne yapraklı {int(A[:, 5].sum())}, tek {len(sec)}), lamba {len(LL)}, araba {len(arac)}; gz {(kok/"kampus.bin.gz").stat().st_size//1024} KB, zemin {(kok/"zemin.webp").stat().st_size//1024}+{(kok/"cevre.webp").stat().st_size//1024} KB')
 print('binasız yer:', [y['k'] for y in yerler if not y['bina']])
