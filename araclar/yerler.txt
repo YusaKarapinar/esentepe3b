@@ -29,8 +29,8 @@ t2|852 1023|subu|T2 Blok, SUBÜ Rektörlüğü|Sakarya Uygulamalı Bilimler Üni
 t3|782 983|subu|T3 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi laboratuvar|
 t4|942 1015|subu|T4 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi elektrik mekatronik|
 spor-bilimleri|1180 660|subu|Spor Bilimleri Fakültesi|Sakarya Uygulamalı Bilimler Üniversitesi|besyo|
-kutuphane|794 827|ortak|Merkez Kütüphane|Kırmızı çatılı bina|süleyman demirel kütüphanesi|
-kutuphane-ek|807 798|ortak|Kütüphane Ek Bina|||
+kutuphane|794 827|ortak|Merkez Kütüphane, B Blok|Ana bina, 24 saat açık|süleyman demirel kütüphanesi|
+kutuphane-ek|807 798|ortak|Merkez Kütüphane, A Blok|Ek bina, ana binaya içeriden bağlı|kütüphane ek bina|
 kongre|606 838|ortak|Kültür ve Kongre Merkezi||kkm konferans salonu|
 cami|938 576|ortak|Kampüs Camii|||
 kampus-hotel|612 585|ortak|Kampüs Hotel||otel konaklama|

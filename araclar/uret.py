@@ -46,6 +46,8 @@ egik = [Point(U(p)) for p in ek['cati']]; B = []
 for g, t in ham:
     tam = g.area; g = g.intersection(genis)
     if g.area < .55 or g.area < .5 * tam or ('building:levels' not in t and t['building'] != 'ek' and any(g.distance(Point(U(p))) < .3 for p in ek['sil'])): continue
+    for px, py, kt in ek['kat']:                              # kaynağı belli kat sayıları (kütüphane: 2025 faaliyet raporu)
+        if g.contains(Point(U((px, py)))): t = {**t, 'm': kt * 3.6 + 1}
     g = sh.simplify(g, .03); g = g if t['building'] == 'mosque' else max(m.polys(g), key=lambda p: p.area); ic = g.buffer(-.25); ic = ic if ic.area > .3 else g
     a, b, c, d = ic.bounds; X, Y = np.meshgrid(np.arange(a, c, .15), np.arange(b, d, .15)); o = sh.contains_xy(ic, X, Y)
     r = np.array([np.median(ornek(uydu[..., i], X[o], Y[o])) for i in range(3)]) if o.sum() else np.array([190, 185, 175])
@@ -62,7 +64,8 @@ for g, t in ham:
     else:
         s = m.prizma(g, alt, ust); i = g.buffer(-.22, join_style=2)
         if t['building'] != 'mosque' and i.area > .8: s = s - m.prizma(i, ust - .16, ust + 1)
-    B.append(dict(g=g, s=s, r=r, ust=ust, pen=t['building'] not in ('mosque', 'tribun'), cami=t['building'] == 'mosque'))
+    dv = next(((c, st) for px, py, c, st in ek['cephe'] if g.buffer(.15).contains(Point(U((px, py))))), ('f6f2e8', 0))
+    B.append(dict(dv=dv, g=g, s=s, r=r, ust=ust, pen=t['building'] not in ('mosque', 'tribun'), cami=t['building'] == 'mosque'))
 def kubbe(x, y, r, z0, renk, basik=.9, boyun=0): return dict(g=Point(x, y).buffer(r), s=M.cylinder(max(boyun, .05) + .3, r, r, 40).translate((x, y, z0 - .3)) + M.sphere(r, 40).scale((1, 1, basik)).translate((x, y, z0 + boyun)), r=np.array(renk, float), ust=z0, pen=False, cami=False)
 cx, cy = U((938, 576)); cz = zemin(cx, cy); hr = cok([(919, 577), (951, 562), (960, 580), (928, 597)]); gri = [196, 203, 206]
 B.append(dict(g=hr, s=m.prizma(hr, cz - .5, cz + 2.3), r=np.array(gri, float), ust=cz + 2.3, pen=False, cami=True)); B.append({**kubbe(cx, cy, 1.75, cz + 2.3, gri, .95, .45), 'cami': True})
@@ -83,11 +86,12 @@ for n, y in enumerate(yerler):
     p = Point(y['x'], y['y']); d = [g.distance(p) for g in sekil]; i = int(np.argmin(d))
     if d[i] < (.6 if y['k'].startswith('kantin') else 1.5): (kucuk if y['k'] in KUC or y['k'].startswith('kantin') else bag).setdefault(i, []).append(n)
 no_ = {y['k']: n for n, y in enumerate(yerler)}
-V, F, UU, BB, RR, no = [], [], [], [], [], 0
+V, F, UU, BB, RR, DD, AC, no = [], [], [], [], [], [], [], 0
 def ekle(q, b, yer):
     global no
-    v, f = ucgen(q); n = normal(v, f); v, f = sik(v, f[n[:, 2] > -.5])
-    V.append(v); F.append(f + no); no += len(v); UU.append(np.full(len(v), b['ust'] if b['pen'] else 0)); BB.append(np.full(len(v), yer + 1)); RR.append(np.tile(np.round(b['r']), (len(v), 1)))
+    v, f = ucgen(q); n = normal(v, f); ok = n[:, 2] > -.5; v, f = sik(v, f[ok]); n = n[ok]
+    # duvar yönü: pencere ızgarası bununla hizalanır
+    AC.append(np.round(np.arctan2(n[:, 1], n[:, 0]) % (2 * math.pi) * 10000)); V.append(v); F.append(f + no); no += len(v); UU.append(np.full(len(v), b['ust'] if b['pen'] else 0)); BB.append(np.full(len(v), yer + 1)); RR.append(np.tile(np.round(b['r']), (len(v), 1))); c, st = b.get('dv', ('f6f2e8', 0)); DD.append(np.tile([int(c[i:i + 2], 16) for i in (0, 2, 4)] + [st], (len(v), 1)))
 for i, b in enumerate(B):
     ns = [no_['cami']] if b['cami'] else bag.get(i, [])
     if len(ns) < 2: ekle(b['s'], b, ns[0] if ns else -1); continue
@@ -170,9 +174,9 @@ def zemin_resmi(gw, gh, PX, SS, kaynak):
     c = stc
     boya(kap(-.9), 'cbc7bb'); boya(kap(0), 'bd5f48')
     for i in range(1, 6): cizgi(LineString(kap(i * .2).exterior.coords), 'e6b7a8', .03)
-    boya(kap(1.2), '5f9f5c'); v_ = np.array([-u[1], u[0]]); sl, sw = (L_ - H_) / 2 + 2.5, H_ / 2 - 1.75; f = lambda a, b: c + u * a * sl + v_ * b * sw
+    boya(kap(1.2), '4b8747'); v_ = np.array([-u[1], u[0]]); sl, sw = (L_ - H_) / 2 + 2.5, H_ / 2 - 1.75; f = lambda a, b: c + u * a * sl + v_ * b * sw
     for i in range(10):
-        if i % 2: boya(Polygon([f(-1 + i * .2, -1), f(-.8 + i * .2, -1), f(-.8 + i * .2, 1), f(-1 + i * .2, 1)]), '6cab66')
+        if i % 2: boya(Polygon([f(-1 + i * .2, -1), f(-.8 + i * .2, -1), f(-.8 + i * .2, 1), f(-1 + i * .2, 1)]), '569450')
     hat = lambda *p: cizgi(LineString([f(*q) for q in p]), 'f6f6f0', .07)
     hat((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1)); hat((0, -1), (0, 1)); cizgi(LineString(Point(f(0, 0)).buffer(1.35).exterior.coords), 'f6f6f0', .07)
     for s in (-1, 1): hat((s, -.6), (s * .7, -.6), (s * .7, .6), (s, .6)); hat((s, -.27), (s * .9, -.27), (s * .9, .27), (s, .27))
@@ -235,7 +239,7 @@ def koy(ad, a, tip):
     a = np.ascontiguousarray(a, dtype=tip); veri[ad] = [tip[1:], sum(len(p) for p in parca), a.size]; parca.append(a.tobytes() + b'\0' * (-a.nbytes % 4))
 konum = lambda v: np.round((v + [210, 210, 40]) * 150)
 for ad, v, f in (('z', zv, zf), ('b', bv, bf)): koy(ad + 'v', konum(v), '<u2'); koy(ad + 'f', f, '<u4')
-koy('bu', np.where(bu != 0, np.round((bu + 40) * 150), 0), '<u2'); koy('bb', bb, '<u1'); koy('br', br, '<u1'); koy('ag', np.c_[konum(A[:, :3]), A[:, 3:5]], '<u2'); koy('la', konum(np.array(LL)), '<u2'); C_ = np.array(arac); koy('ar', np.c_[konum(C_[:, :3]), C_[:, 3:]], '<u2')
+koy('bu', np.where(bu != 0, np.round((bu + 40) * 150), 0), '<u2'); koy('bb', bb, '<u1'); koy('br', br, '<u1'); koy('bd', np.vstack(DD), '<u1'); koy('ba', np.concatenate(AC), '<u2'); koy('ag', np.c_[konum(A[:, :3]), A[:, 3:5]], '<u2'); koy('la', konum(np.array(LL)), '<u2'); C_ = np.array(arac); koy('ar', np.c_[konum(C_[:, :3]), C_[:, 3:]], '<u2')
 ham = b''.join(parca); (kok / 'kampus.bin').write_bytes(ham); (kok / 'kampus.bin.gz').write_bytes(gzip.compress(ham, 9, mtime=0))
 for y in yerler: y['x'], y['y'], y['z'] = round(y['x'], 2), round(y['y'], 2), round(y['z'], 2)
 json.dump(dict(yolad=[[a, *(round(q, 2) for q in U((x, y))), round(zemin(*U((x, y))), 2)] for a, x, y in ek['yolad']], bolum=veri, yuvarlak=int((A[:, 5] == 0).sum()), kat=round(KAT, 4), yerler=yerler, merkez=m.MERKEZ, olcek=m.OLCEK, kx=m.KX, ky=m.KY, sy=0, en=W, boy=D, gen=GEN), open(kok / 'veri.json', 'w'), ensure_ascii=False, separators=(',', ':'))
