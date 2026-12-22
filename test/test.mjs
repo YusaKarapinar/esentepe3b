@@ -9,7 +9,7 @@ let hatali = 0;
 const dur = t => t.js("new Promise((r,h)=>{const s=performance.now();let o='',n=0;const a=()=>{const y=JSON.stringify([k,kayma]);n=y==o?n+1:0;o=y;if(n>=8)r();else if(performance.now()-s>40000)h(Error('kamera durmadı'));else requestAnimationFrame(a)};requestAnimationFrame(a)})");
 const yaz = (t, s) => t.js(`(()=>{const a=$('ara');a.focus();a.value=${JSON.stringify(s)};a.dispatchEvent(new Event('input'));return secenek.map(b=>b.firstChild.firstChild.textContent+'|'+(b.querySelector('small')?.textContent||''))})()`);
 const resim = (t, ad) => t.cek(path.join(CIKTI, ad + '.png'));
-// Çizim yazılımla yapılıyor ve işlemciyi dolduruyor: ekran görüntüsü ve dokunma grupları gerçek telefon gibi 2x, kalanı 1x çizilir (durunca keskin kare dahil; onu yakin grubu dener).
+// Çizimi hafif tutmak için (ekran kartı yoksa işlemci çizer): ekran görüntüsü ve dokunma grupları gerçek telefon gibi 2x, kalanı 1x çizilir (durunca keskin kare dahil; onu yakin grubu dener).
 const TEL = [390, 844, true], TEL1 = [390, 844, true, 1];
 
 const GRUP = {
@@ -82,7 +82,8 @@ async function kos(ad) {
   if (t) { ok(ad + ' konsol temiz', !t.hata.length, t.hata.slice(0, 2).join('|')); await t.son(); }
   console.log(`-- ${ad} (${((Date.now() - t0) / 1000).toFixed(0)} sn)\n` + sat.join('\n'));
 }
-// Gruplar birbirinden bağımsız. Aynı anda en çok çekirdeğin yarısı kadar tarayıcı: makineyi boğmasın, zamanlama ölçümleri bozulmasın.
+// Gruplar birbirinden bağımsız. Aynı anda en çok 3 tarayıcı (her biri birden çok çekirdek kullanabilir) ve düşük öncelik: test sürerken makine kullanılabilir kalsın.
+os.setPriority(10);
 const sira = ['tur', 'yakin', 'hareket', 'dokunma', 'konum', 'yavas', 'arama', 'genel', 'secim', ...Object.keys(GRUP)].filter((a, i, d) => d.indexOf(a) == i && (!secili || secili.includes(a)));
-await Promise.all(Array.from({ length: Math.max(2, Math.min(6, os.availableParallelism() >> 1)) }, async () => { for (let a; a = sira.shift();) await kos(a); }));
+await Promise.all(Array.from({ length: 3 }, async () => { for (let a; a = sira.shift();) await kos(a); }));
 S.kapat(); console.log(hatali ? hatali + ' HATA' : 'HEPSİ GEÇTİ', '· ekran görüntüleri', CIKTI); process.exitCode = hatali ? 1 : 0;

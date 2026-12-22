@@ -9,9 +9,10 @@ export function sunucu(kok) {                                    // boş bir por
   });
   return new Promise(r => s.listen(0, '127.0.0.1', () => r({ adres: `http://127.0.0.1:${s.address().port}/`, kapat: () => { s.close(); s.closeAllConnections(); } })));
 }
+// Sahne ekran kartında çizilir; kart yoksa Chrome kendiliğinden yazılımla (swiftshader) çizer: aynı sonuç, işlemci dolar.
 export async function ac(w, h, mobil, yogunluk = mobil ? 2 : 1) {
   const dizin = fs.mkdtempSync(path.join(os.tmpdir(), 'esentepe3b-')), pf = path.join(dizin, 'DevToolsActivePort');
-  const p = spawn('google-chrome', ['--headless=new', '--no-first-run', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--user-data-dir=' + dizin, '--remote-debugging-port=0', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' });
+  const p = spawn('google-chrome', ['--headless=new', '--no-first-run', '--use-angle=gl-egl', '--enable-unsafe-swiftshader', '--user-data-dir=' + dizin, '--remote-debugging-port=0', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' });
   const bitti = new Promise(r => p.on('exit', r)), son = async () => { p.kill(); await bitti; fs.rmSync(dizin, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); };
   let t; for (let i = 0; i < 100 && !t; i++) { try { const port = fs.readFileSync(pf, 'utf8').split('\n')[0]; t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type == 'page'); } catch { } if (!t) await bek(100); }
   if (!t) { await son(); throw Error('Chrome açılmadı'); }
