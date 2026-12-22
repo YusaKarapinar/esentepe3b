@@ -1,0 +1,15 @@
+#!/bin/sh
+# main canlı sitedir: gönderilecek commit'in kendisi ayrı klasörde denetlenir ve denenir. Hata varsa gönderim durur.
+set -e
+kok=$(git rev-parse --show-toplevel)
+while read -r _ sha uzak _; do
+  [ "$uzak" = refs/heads/main ] || continue
+  case $sha in *[!0]*) ;; *) echo "main silinemez: canlı site." >&2; exit 1;; esac
+  d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
+  git -C "$kok" archive "$sha" | tar -x -C "$d"
+  echo "main canlıya çıkıyor, $(git -C "$kok" rev-parse --short "$sha") deneniyor (yaklaşık yarım dakika)"
+  GIT_DIR=$(git -C "$kok" rev-parse --absolute-git-dir) python3 "$d/araclar/denetle.py"      # canlıdaki listeyle karşılaştırabilsin
+  python3 "$d/test/denetle_test.py" 2>&1 | tail -3 | grep -q '^OK' || { echo "test/denetle_test.py kaldı" >&2; exit 1; }
+  node "$d/test/test.mjs" > "$d/cikti" || { grep -E '^(HATA|--)|HATA$' "$d/cikti" >&2; echo "Test kaldı, gönderilmedi." >&2; exit 1; }
+  tail -1 "$d/cikti"
+done

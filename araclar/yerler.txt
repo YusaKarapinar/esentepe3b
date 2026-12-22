@@ -1,120 +1,120 @@
-# kısa-ad | x y (uydu pikseli) | tür | ad | açıklama | arama kelimeleri | eski (yalnız 2018 planında geçen bilgi)
-bilgisayar|325 765|fakulte|Bilgisayar ve Bilişim Bilimleri Fakültesi|Bilgisayar, Yazılım ve Bilişim Sistemleri Mühendisliği. Haşim Gürdamar Bloğu|bbf|
-ana-kapi|1413 564|ortak|Ana Giriş Kapısı|1. Ring Yolu|nizamiye giriş kapı|
-m1|679 745|fakulte|M1 Blok|Mühendislik Fakültesi|dekanlık gıda jeofizik|
-m2|732 769|fakulte|M2 Blok|Mühendislik Fakültesi|çevre mühendisliği|
-m3|708 806|fakulte|M3 Blok|Mühendislik Fakültesi derslikleri||
-m4|686 829|fakulte|M4 Blok|Mühendislik Fakültesi derslikleri|gıda laboratuvarı|
-m5|621 886|fakulte|M5 Blok|Mühendislik Fakültesi, kongre merkezine bitişik|endüstri mühendisliği|
-m6|564 851|fakulte|M6 Blok|Mühendislik Fakültesi, kongre merkezine bitişik|elektrik elektronik mühendisliği|
-m7|424 800|fakulte|M7 Blok|Mühendislik Fakültesi|makine metalurji malzeme mühendisliği|
-m8|468 755|fakulte|M8 Blok|Mühendislik Fakültesi|inşaat mühendisliği|
-hukuk|1140 899|fakulte|Hukuk Fakültesi|||
-isletme|1040 894|fakulte|İşletme Fakültesi A Blok|||
-isletme-dekanlik|1000 874|fakulte|İşletme Fakültesi Dekanlığı|||
-siyasal-s1|1094 908|fakulte|Siyasal Bilgiler Fakültesi S1|S1 Blok|iktisat maliye çeko kamu uluslararası ilişkiler|
-siyasal-s2|1115 874|fakulte|Siyasal Bilgiler Fakültesi S2|S2 Blok|iktisat maliye çeko kamu uluslararası ilişkiler|
-fen-dekanlik|545 527|fakulte|Fen Fakültesi Dekanlığı||fen edebiyat|
-fen-a|493 528|fakulte|Fen Fakültesi A Blok||fen edebiyat fizik kimya biyoloji|
-fen-b|597 523|fakulte|Fen Fakültesi B Blok||fen edebiyat matematik coğrafya|
-insan-a|972 619|fakulte|İnsan ve Toplum Bilimleri A Blok||fen edebiyat tarih sosyoloji felsefe|
-insan-b|1108 617|fakulte|İnsan ve Toplum Bilimleri B Blok||fen edebiyat türk dili alman çeviribilim sosyal hizmet|
-iletisim|744 781|fakulte|İletişim Fakültesi|M2 Blok ile aynı binada||
-ilahiyat|233 650|fakulte|İlahiyat Fakültesi|||
-sanat-a|1028 1015|fakulte|Sanat Tasarım ve Mimarlık A Blok|Sanat Tasarım ve Mimarlık Fakültesi|stmf güzel sanatlar|
-sanat-b|1058 1013|fakulte|Sanat Tasarım ve Mimarlık B Blok|Sanat Tasarım ve Mimarlık Fakültesi|stmf güzel sanatlar|
-saglik|1086 1012|fakulte|Sağlık Bilimleri Fakültesi B Blok||hemşirelik ebelik|
-konservatuvar|861 1154|fakulte|Devlet Konservatuvarı||müzik|
-t1|803 954|subu|T1 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi makine metalurji|
-t2|852 1023|subu|T2 Blok, SUBÜ Rektörlüğü|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi inşaat|
-t3|782 983|subu|T3 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi laboratuvar|
-t4|942 1015|subu|T4 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi elektrik mekatronik|
-spor-bilimleri|1180 660|subu|Spor Bilimleri Fakültesi|Sakarya Uygulamalı Bilimler Üniversitesi|besyo|
-kutuphane|794 827|ortak|Merkez Kütüphane, B Blok|Ana bina, 24 saat açık|süleyman demirel kütüphanesi|
-kutuphane-ek|807 798|ortak|Merkez Kütüphane, A Blok|Ek bina, ana binaya içeriden bağlı|kütüphane ek bina|
-kongre|606 838|ortak|Kültür ve Kongre Merkezi||kkm konferans salonu|
-cami|938 576|ortak|Kampüs Camii|||
-kampus-hotel|612 585|ortak|Kampüs Hotel||otel konaklama|
-durak|567 945|ulasim|Otobüs ve dolmuş durakları||otobüs minibüs|
-rektorluk|853 896|idari|Rektörlük|||
-ogrenci-isleri|1040 688|idari|Öğrenci İşleri||kayıt transkript belge|
-ogrenci-dekanligi|723 910|idari|Öğrenci Dekanlığı|Bilgisayar Araştırma Merkezi de bu binada|baum uzem|
-erasmus|795 690|idari|SAÜSEM ve Uluslararası Ofis|Sürekli eğitim ve Erasmus+ işleri|erasmus değişim|
-basimevi|1100 577|idari|Rektörlük Basımevi|||
-isitma|629 731|idari|Isıtma Merkezi|||
-tas-kafe|880 721|yeme|Taş Kafe|Kahve Keyfi|kahve kafe|
-osym|867 730|idari|ÖSYM Kampüs Bürosu|Taş Kafe'nin yanında||
-mediko|1055 627|idari|Mediko|Sağlık merkezi|doktor revir|
-yapi-isleri|1112 969|idari|Yapı İşleri|||
-ahsap-kafe|805 744|yeme|Ahşap Kafe||kahve|
-tramvay|824 748|ortak|SAÜ Tramvay|Tuğlalı yolun üstündeki nostaljik tramvay|tramway|
-personel-lokali|963 758|yeme|SAÜ Personel Lokali|||
-lumo|788 566|yeme|Lumo Coffee|Kampüs Çarşı'da|kahve kafe|
-merkez-kantin|782 777|yeme|Merkez Kantin|Kütüphanenin yanında||
-yemekhane|668 567|yeme|Öğrenci Yemekhanesi|||
-kafeterya|667 595|yeme|Merkez Kafeterya|||
-carsi|812 590|ortak|Kampüs Çarşı||banka atm ptt|
-personel-yemekhanesi|470 630|yeme|Personel Yemekhanesi|Preklinik Laboratuvarı da bu binada||
-kantin-muhendislik|715 828|yeme|Mühendislik Kantini|||
-genc-ofis|911 642|ortak|Genç Ofis|||
-hazirlik-kafe|934 655|yeme|Hazırlık Kafe|Enstitü Kantini|kahve hazırlık|
-kantin-isletme|1040 924|yeme|İşletme Kantini|||
-kantin-fen|546 517|yeme|Fen Edebiyat Kantini|||
-kantin-teknoloji|781 955|yeme|Teknoloji Kantini|||
-kantin-m8|414 716|yeme|M8 Kantini|||
-kantin-ilahiyat|258 706|yeme|İlahiyat Kantini|||
-yabanci-diller|982 691|enstitu|Yabancı Diller Yüksekokulu||ydyo hazırlık ingilizce|
-fen-bilimleri|968 688|enstitu|Fen Bilimleri Enstitüsü||yüksek lisans doktora|
-sosyal-bilimler|954 681|enstitu|Sosyal Bilimler Enstitüsü||yüksek lisans doktora|
-saglik-bilimleri-enstitu|941 673|enstitu|Sağlık Bilimleri Enstitüsü||yüksek lisans doktora|
-bilgisayar-lab|1107 574|enstitu|Merkezi Bilgisayar Laboratuvarları|||
-isefam|609 600|enstitu|İSEFAM|İslam Ekonomisi ve Finansı Merkezi||
-termal-sprey|202 512|enstitu|Termal Sprey Laboratuvarı|||
-diaspora|1047 1267|enstitu|Diaspora Araştırmaları Merkezi|||eski
-teknokent-a|1300 855|enstitu|Teknokent A|||
-teknokent-b|1303 890|enstitu|Teknokent B|||
-kulucka|1168 1206|enstitu|Teknokent Kuluçka Merkezi|||eski
-stadyum|1268 553|spor|Stadyum||açık spor sahası koşu pisti|
-spor-salonu|1165 566|spor|Kapalı Spor Salonu|||
-hali-saha|530 730|spor|Halı Saha A||futbol|
-hali-saha-b|544 792|spor|Halı Saha B||futbol|
-tenis|500 692|spor|Tenis Kortları|||
-basketbol|555 688|spor|Basketbol Sahası|||
-voleybol|527 669|spor|Voleybol Sahası|||
-unigarden|590 380|yurt|Ünigarden|Konutlar||
-yurtlar|1082 1175|yurt|Yurtlar|||eski
-kyk|1213 1324|yurt|KYK Erkek Öğrenci Yurdu|Yeri yaklaşık||eski
-sabahattin-zaim|1273 1375|yurt|Sabahattin Zaim Öğrenci Yurdu|||
-golbasi|1025 1432|yurt|Özel Gölbaşı Erkek Öğrenci Yurdu|||
-sargem|319 631|enstitu|SARGEM|Ar-Ge uygulama merkezi, LİPGUM|araştırma|
-toz-lab|272 592|enstitu|Toz Araştırma Laboratuvarı|||
-bimas|282 640|enstitu|Biyomedikal, Manyetik ve Yarıiletken Malzemeler Merkezi||bimas|
-makine-lab|272 507|enstitu|Makine Mühendisliği Laboratuvarı|||
-saitem|391 520|enstitu|SAİTEM Atölyesi|İleri Teknolojiler Uygulama Topluluğu|elektrikli araç topluluk|
-ford-otosan|340 781|enstitu|Ford Otosan Yazılım Ofisi|Bilgisayar Fakültesi binasında||
-ortadogu|1103 1303|enstitu|Ortadoğu Enstitüsü|||
-tomer|1050 1218|enstitu|TÖMER|Türkçe öğretim merkezi||
-esentepe-yurdu|1165 1281|yurt|Esentepe Öğrenci Yurdu|||
-helikopter|737 678|ortak|Helikopter Pisti|||
-manzara|1018 1237|ortak|Sapanca Gölü manzara noktası||seyir|
-otopark-insan|1008 622|ortak|Otopark, İnsan ve Toplum Bilimleri||park|
-trugo|1266 822|ortak|Trugo şarj istasyonu|Teknokent otoparkında|elektrikli araç şarj|
-ptt|813 603|ortak|PTT|Kampüs Çarşı'da|posta kargo|
-atm|673 551|ortak|Banka ATM'leri|Yemekhanenin yanında|para bankamatik|
-coffy|822 569|yeme|Coffy|Kampüs Çarşı'da|kahve kafe|
-gotik-cafe|831 969|yeme|Gotik Cafe|T1 Blok'un yanında|kahve kafe|
-ala-cafe|1296 850|yeme|Âlâ Cafe|Teknokent A'da|kahve kafe ala|
-kantin-ogrenci-isleri|1035 664|yeme|Öğrenci İşleri Kantini||kafe|
-sakli-bahce|448 969|yeme|Saklı Bahçe|Naturel Bahçe, geçici olarak kapalı||
-durak-carsi-k|761 580|ulasim|Durak, Çarşı|1. Ring Yolu|otobüs|
-durak-carsi-g|765 612|ulasim|Durak, Çarşı karşısı|1. Ring Yolu|otobüs|
-durak-enstitu|920 684|ulasim|Durak, Enstitüler|1. Ring Yolu|otobüs|
-durak-taskafe|909 710|ulasim|Durak, Taş Kafe|1. Ring Yolu|otobüs|
-durak-fen|557 478|ulasim|Durak, Fen Fakültesi|1. Ring Yolu|otobüs|
-durak-termal|202 464|ulasim|Durak, Termal Sprey|1. Ring Yolu|otobüs|
-durak-giris|153 591|ulasim|Durak, Esentepe girişi|2 Nolu Ring Yolu|otobüs|
-durak-ilahiyat|200 676|ulasim|Durak, İlahiyat|2 Nolu Ring Yolu|otobüs|
-durak-bilgisayar-k|348 803|ulasim|Durak, Bilgisayar Fakültesi|2 Nolu Ring Yolu|otobüs|
-durak-bilgisayar-g|339 818|ulasim|Durak, Bilgisayar Fakültesi karşısı|2 Nolu Ring Yolu|otobüs|
-durak-spor-k|1231 688|ulasim|Durak, Spor Bilimleri|1. Ring Yolu|otobüs|
-durak-spor-g|1268 686|ulasim|Durak, Spor Bilimleri karşısı|1. Ring Yolu|otobüs|
+# kısa-ad | x y (uydu pikseli) | tür | ad | açıklama | arama kelimeleri | eski (yalnız 2018 planında geçen bilgi) | kaynak (virgülle; anlamları denetle.py içinde. Emin değilsen tahmin yaz)
+bilgisayar|325 765|fakulte|Bilgisayar ve Bilişim Bilimleri Fakültesi|Bilgisayar, Yazılım ve Bilişim Sistemleri Mühendisliği. Haşim Gürdamar Bloğu|bbf||sabis
+ana-kapi|1413 564|ortak|Ana Giriş Kapısı|1. Ring Yolu|nizamiye giriş kapı||sabis,sanal
+m1|679 745|fakulte|M1 Blok|Mühendislik Fakültesi|dekanlık gıda jeofizik||sabis
+m2|732 769|fakulte|M2 Blok|Mühendislik Fakültesi|çevre mühendisliği||sabis
+m3|708 806|fakulte|M3 Blok|Mühendislik Fakültesi derslikleri|||sabis
+m4|686 829|fakulte|M4 Blok|Mühendislik Fakültesi derslikleri|gıda laboratuvarı||sabis
+m5|621 886|fakulte|M5 Blok|Mühendislik Fakültesi, kongre merkezine bitişik|endüstri mühendisliği||sabis
+m6|564 851|fakulte|M6 Blok|Mühendislik Fakültesi, kongre merkezine bitişik|elektrik elektronik mühendisliği||sabis
+m7|424 800|fakulte|M7 Blok|Mühendislik Fakültesi|makine metalurji malzeme mühendisliği||sabis
+m8|468 755|fakulte|M8 Blok|Mühendislik Fakültesi|inşaat mühendisliği||sabis
+hukuk|1140 899|fakulte|Hukuk Fakültesi||||sabis
+isletme|1040 894|fakulte|İşletme Fakültesi A Blok||||sabis
+isletme-dekanlik|1000 874|fakulte|İşletme Fakültesi Dekanlığı||||sabis
+siyasal-s1|1094 908|fakulte|Siyasal Bilgiler Fakültesi S1|S1 Blok|iktisat maliye çeko kamu uluslararası ilişkiler||sabis
+siyasal-s2|1115 874|fakulte|Siyasal Bilgiler Fakültesi S2|S2 Blok|iktisat maliye çeko kamu uluslararası ilişkiler||sabis
+fen-dekanlik|545 527|fakulte|Fen Fakültesi Dekanlığı||fen edebiyat||sabis
+fen-a|493 528|fakulte|Fen Fakültesi A Blok||fen edebiyat fizik kimya biyoloji||sabis
+fen-b|597 523|fakulte|Fen Fakültesi B Blok||fen edebiyat matematik coğrafya||sabis
+insan-a|972 619|fakulte|İnsan ve Toplum Bilimleri A Blok||fen edebiyat tarih sosyoloji felsefe||sabis
+insan-b|1108 617|fakulte|İnsan ve Toplum Bilimleri B Blok||fen edebiyat türk dili alman çeviribilim sosyal hizmet||sabis
+iletisim|744 781|fakulte|İletişim Fakültesi|M2 Blok ile aynı binada|||sabis
+ilahiyat|233 650|fakulte|İlahiyat Fakültesi||||sabis
+sanat-a|1028 1015|fakulte|Sanat Tasarım ve Mimarlık A Blok|Sanat Tasarım ve Mimarlık Fakültesi|stmf güzel sanatlar||sabis
+sanat-b|1058 1013|fakulte|Sanat Tasarım ve Mimarlık B Blok|Sanat Tasarım ve Mimarlık Fakültesi|stmf güzel sanatlar||sabis
+saglik|1086 1012|fakulte|Sağlık Bilimleri Fakültesi B Blok||hemşirelik ebelik||sabis
+konservatuvar|861 1154|fakulte|Devlet Konservatuvarı||müzik||sabis
+t1|803 954|subu|T1 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi makine metalurji||sabis
+t2|852 1023|subu|T2 Blok, SUBÜ Rektörlüğü|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi inşaat||sabis
+t3|782 983|subu|T3 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi laboratuvar||sabis
+t4|942 1015|subu|T4 Blok|Sakarya Uygulamalı Bilimler Üniversitesi|teknoloji fakültesi elektrik mekatronik||sabis
+spor-bilimleri|1180 660|subu|Spor Bilimleri Fakültesi|Sakarya Uygulamalı Bilimler Üniversitesi|besyo||sabis
+kutuphane|794 827|ortak|Merkez Kütüphane, B Blok|Ana bina, 24 saat açık|süleyman demirel kütüphanesi||sabis
+kutuphane-ek|807 798|ortak|Merkez Kütüphane, A Blok|Ek bina, ana binaya içeriden bağlı|kütüphane ek bina||sabis
+kongre|606 838|ortak|Kültür ve Kongre Merkezi||kkm konferans salonu||sabis
+cami|938 576|ortak|Kampüs Camii||||sabis
+kampus-hotel|612 585|ortak|Kampüs Hotel||otel konaklama||osm
+durak|567 945|ulasim|Otobüs ve dolmuş durakları||otobüs minibüs||osm
+rektorluk|853 896|idari|Rektörlük||||sabis
+ogrenci-isleri|1040 688|idari|Öğrenci İşleri||kayıt transkript belge||sabis
+ogrenci-dekanligi|723 910|idari|Öğrenci Dekanlığı|Bilgisayar Araştırma Merkezi de bu binada|baum uzem||sabis
+erasmus|795 690|idari|SAÜSEM ve Uluslararası Ofis|Sürekli eğitim ve Erasmus+ işleri|erasmus değişim||sabis
+basimevi|1100 577|idari|Rektörlük Basımevi||||osm
+isitma|629 731|idari|Isıtma Merkezi||||osm
+tas-kafe|880 721|yeme|Taş Kafe|Kahve Keyfi|kahve kafe||osm,gmaps
+osym|867 730|idari|ÖSYM Kampüs Bürosu|Taş Kafe'nin yanında|||sabis
+mediko|1055 627|idari|Mediko|Sağlık merkezi|doktor revir||sabis
+yapi-isleri|1112 969|idari|Yapı İşleri||||sabis
+ahsap-kafe|805 744|yeme|Ahşap Kafe||kahve||gmaps
+tramvay|824 748|ortak|SAÜ Tramvay|Tuğlalı yolun üstündeki nostaljik tramvay|tramway||gmaps,uydu
+personel-lokali|963 758|yeme|SAÜ Personel Lokali||||gmaps
+lumo|788 566|yeme|Lumo Coffee|Kampüs Çarşı'da|kahve kafe||osm,gmaps
+merkez-kantin|782 777|yeme|Merkez Kantin|Kütüphanenin yanında|||osm
+yemekhane|668 567|yeme|Öğrenci Yemekhanesi||||sabis
+kafeterya|667 595|yeme|Merkez Kafeterya||||sabis
+carsi|812 590|ortak|Kampüs Çarşı||banka atm ptt||sabis
+personel-yemekhanesi|470 630|yeme|Personel Yemekhanesi|Preklinik Laboratuvarı da bu binada|||sabis
+kantin-muhendislik|715 828|yeme|Mühendislik Kantini||||sabis
+genc-ofis|911 642|ortak|Genç Ofis||||osm
+hazirlik-kafe|934 655|yeme|Hazırlık Kafe|Enstitü Kantini|kahve hazırlık||sabis,gmaps
+kantin-isletme|1040 924|yeme|İşletme Kantini||||sabis
+kantin-fen|546 517|yeme|Fen Edebiyat Kantini||||sabis
+kantin-teknoloji|781 955|yeme|Teknoloji Kantini||||sabis
+kantin-m8|414 716|yeme|M8 Kantini||||sabis
+kantin-ilahiyat|258 706|yeme|İlahiyat Kantini||||sabis
+yabanci-diller|982 691|enstitu|Yabancı Diller Yüksekokulu||ydyo hazırlık ingilizce||sabis
+fen-bilimleri|968 688|enstitu|Fen Bilimleri Enstitüsü||yüksek lisans doktora||sabis
+sosyal-bilimler|954 681|enstitu|Sosyal Bilimler Enstitüsü||yüksek lisans doktora||sabis
+saglik-bilimleri-enstitu|941 673|enstitu|Sağlık Bilimleri Enstitüsü||yüksek lisans doktora||sabis
+bilgisayar-lab|1107 574|enstitu|Merkezi Bilgisayar Laboratuvarları||||sabis
+isefam|609 600|enstitu|İSEFAM|İslam Ekonomisi ve Finansı Merkezi|||sabis
+termal-sprey|202 512|enstitu|Termal Sprey Laboratuvarı||||osm
+diaspora|1047 1267|enstitu|Diaspora Araştırmaları Merkezi|||eski|plan
+teknokent-a|1300 855|enstitu|Teknokent A||||sabis
+teknokent-b|1303 890|enstitu|Teknokent B||||sabis
+kulucka|1168 1206|enstitu|Teknokent Kuluçka Merkezi|||eski|plan
+stadyum|1268 553|spor|Stadyum||açık spor sahası koşu pisti||sabis
+spor-salonu|1165 566|spor|Kapalı Spor Salonu||||osm
+hali-saha|530 730|spor|Halı Saha A||futbol||sabis
+hali-saha-b|544 792|spor|Halı Saha B||futbol||sabis
+tenis|500 692|spor|Tenis Kortları||||sabis
+basketbol|555 688|spor|Basketbol Sahası||||sabis
+voleybol|527 669|spor|Voleybol Sahası||||sabis
+unigarden|590 380|yurt|Ünigarden|Konutlar|||osm,gmaps
+yurtlar|1082 1175|yurt|Yurtlar|||eski|plan
+kyk|1213 1324|yurt|KYK Erkek Öğrenci Yurdu|Yeri yaklaşık||eski|plan,tahmin
+sabahattin-zaim|1273 1375|yurt|Sabahattin Zaim Öğrenci Yurdu||||osm
+golbasi|1025 1432|yurt|Özel Gölbaşı Erkek Öğrenci Yurdu||||osm
+sargem|319 631|enstitu|SARGEM|Ar-Ge uygulama merkezi, LİPGUM|araştırma||gmaps
+toz-lab|272 592|enstitu|Toz Araştırma Laboratuvarı||||gmaps
+bimas|282 640|enstitu|Biyomedikal, Manyetik ve Yarıiletken Malzemeler Merkezi||bimas||gmaps
+makine-lab|272 507|enstitu|Makine Mühendisliği Laboratuvarı||||gmaps
+saitem|391 520|enstitu|SAİTEM Atölyesi|İleri Teknolojiler Uygulama Topluluğu|elektrikli araç topluluk||gmaps
+ford-otosan|340 781|enstitu|Ford Otosan Yazılım Ofisi|Bilgisayar Fakültesi binasında|||gmaps
+ortadogu|1103 1303|enstitu|Ortadoğu Enstitüsü||||gmaps,sabis
+tomer|1050 1218|enstitu|TÖMER|Türkçe öğretim merkezi|||gmaps
+esentepe-yurdu|1165 1281|yurt|Esentepe Öğrenci Yurdu||||gmaps
+helikopter|737 678|ortak|Helikopter Pisti||||gmaps,foto
+manzara|1018 1237|ortak|Sapanca Gölü manzara noktası||seyir||gmaps
+otopark-insan|1008 622|ortak|Otopark, İnsan ve Toplum Bilimleri||park||gmaps
+trugo|1266 822|ortak|Trugo şarj istasyonu|Teknokent otoparkında|elektrikli araç şarj||gmaps
+ptt|813 603|ortak|PTT|Kampüs Çarşı'da|posta kargo||gmaps
+atm|673 551|ortak|Banka ATM'leri|Yemekhanenin yanında|para bankamatik||gmaps
+coffy|822 569|yeme|Coffy|Kampüs Çarşı'da|kahve kafe||gmaps
+gotik-cafe|831 969|yeme|Gotik Cafe|T1 Blok'un yanında|kahve kafe||gmaps
+ala-cafe|1296 850|yeme|Âlâ Cafe|Teknokent A'da|kahve kafe ala||gmaps
+kantin-ogrenci-isleri|1035 664|yeme|Öğrenci İşleri Kantini||kafe||sabis
+sakli-bahce|448 969|yeme|Saklı Bahçe|Naturel Bahçe, geçici olarak kapalı|||osm,gmaps
+durak-carsi-k|761 580|ulasim|Durak, Çarşı|1. Ring Yolu|otobüs||gmaps
+durak-carsi-g|765 612|ulasim|Durak, Çarşı karşısı|1. Ring Yolu|otobüs||gmaps
+durak-enstitu|920 684|ulasim|Durak, Enstitüler|1. Ring Yolu|otobüs||gmaps
+durak-taskafe|909 710|ulasim|Durak, Taş Kafe|1. Ring Yolu|otobüs||gmaps
+durak-fen|557 478|ulasim|Durak, Fen Fakültesi|1. Ring Yolu|otobüs||gmaps
+durak-termal|202 464|ulasim|Durak, Termal Sprey|1. Ring Yolu|otobüs||gmaps
+durak-giris|153 591|ulasim|Durak, Esentepe girişi|2 Nolu Ring Yolu|otobüs||gmaps
+durak-ilahiyat|200 676|ulasim|Durak, İlahiyat|2 Nolu Ring Yolu|otobüs||gmaps
+durak-bilgisayar-k|348 803|ulasim|Durak, Bilgisayar Fakültesi|2 Nolu Ring Yolu|otobüs||gmaps
+durak-bilgisayar-g|339 818|ulasim|Durak, Bilgisayar Fakültesi karşısı|2 Nolu Ring Yolu|otobüs||gmaps
+durak-spor-k|1231 688|ulasim|Durak, Spor Bilimleri|1. Ring Yolu|otobüs||gmaps
+durak-spor-g|1268 686|ulasim|Durak, Spor Bilimleri karşısı|1. Ring Yolu|otobüs||gmaps

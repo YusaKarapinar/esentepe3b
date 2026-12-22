@@ -1,7 +1,11 @@
+# /// script
+# requires-python = "==3.12.*"
+# dependencies = ["numpy", "scipy", "shapely", "trimesh", "manifold3d", "mapbox-earcut", "fonttools", "pillow"]
+# ///
 """Site verisini üretir: kampus.bin(.gz), veri.json, zemin.webp, cevre.webp
-Kullanım: python araclar/uret.py <maket klasörü> <uydu.jpg> <genis.jpg>
+Kullanım: uv run araclar/uret.py <maket klasörü>        (paket sürümleri uret.py.lock içinde)
 Uydu görüntüsü yalnız ölçüm içindir (çatı rengi, zemin türü, ağaç yeri); siteye konmaz."""
-import gzip, json, math, multiprocessing, sys, numpy as np, shapely as sh
+import gzip, json, math, multiprocessing, sys, numpy as np, shapely as sh, denetle
 from pathlib import Path
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter, map_coordinates, maximum_filter, distance_transform_edt
@@ -9,15 +13,16 @@ from scipy.spatial import cKDTree
 from shapely.geometry import Point, MultiPoint, Polygon, LineString, box
 from shapely.ops import voronoi_diagram, unary_union, polygonize
 from manifold3d import Manifold as M
-kok = Path(__file__).parent.parent; maket = Path(sys.argv[1]).resolve(); sys.path.insert(0, str(maket))
+if h := denetle.veri(): sys.exit('Üretim durdu:\n' + '\n'.join(h))
+kok = Path(__file__).resolve().parent.parent; maket = Path(sys.argv[1]).resolve(); sys.path.insert(0, str(maket))
 import model as m
 topla = m.topla
 SY = m.SERIT / 2; W, D = m.W, m.D; harita = m.harita; BINA = 1.25; KAT = 3.6 * BINA / m.OLCEK
 rng = np.random.default_rng(54); ek = json.load(open(kok / 'araclar/ek.json')); ek0 = m.ek; U = m.uydu
-uydu = np.asarray(Image.open(sys.argv[2]).convert('RGB')).astype(float)
+uydu = np.asarray(Image.open(maket / 'site-kaynak/uydu.jpg').convert('RGB')).astype(float)
 def cok(p): return Polygon([U(q) for q in p]).buffer(0)
 GEN = 200                                                    # çevre arazinin yarı genişliği (mm)
-uydu2 = np.asarray(Image.open(sys.argv[3]).convert('RGB')).astype(float)
+uydu2 = np.asarray(Image.open(maket / 'site-kaynak/genis.jpg').convert('RGB')).astype(float)
 def pikselde(x, y, a):                                       # mm -> görüntü pikseli (satır, sütun)
     la, lo = m.MERKEZ[0] + np.asarray(y, float) * m.OLCEK / m.KY, m.MERKEZ[1] + np.asarray(x, float) * m.OLCEK / m.KX
     return ((40.75 - la) / .0155 * 1535, (lo - 30.3215) / .02 * 1500) if a.shape[0] == 1535 else ((40.756 - la) / .028 * a.shape[0], (lo - 30.315) / .033 * a.shape[1])
@@ -37,7 +42,7 @@ def normal(v, f): n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
 yerler = []
 for s in (kok / 'araclar/yerler.txt').read_text().splitlines():
     if not s or s[0] == '#': continue
-    k, p, tur, ad, ac, ara, eski = s.split('|'); px = tuple(map(float, p.split())); x, y = U(px)
+    k, p, tur, ad, ac, ara, eski, _ = s.split('|'); px = tuple(map(float, p.split())); x, y = U(px)
     yerler.append(dict(k=k, x=x, y=y, lat=round(40.75 - px[1] / 1535 * .0155, 6), lon=round(30.3215 + px[0] / 1500 * .02, 6), t=tur, ad=ad, ac=ac, ara=ara, eski=bool(eski)))
 assert len({y['k'] for y in yerler}) == len(yerler)
 

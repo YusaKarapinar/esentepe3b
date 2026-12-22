@@ -1,5 +1,5 @@
 'use strict';
-const SURUM = new URL(document.currentScript.src).search;      // index.html içindeki ?v= numarası: yayın değişince artır
+const SURUM = new URL(document.currentScript.src).search;      // index.html içindeki ?v= numarası; araclar/surum.py hesaplar
 const T = THREE, $ = id => document.getElementById(id), gv = document.body, AZ = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TUR = { fakulte: 'Fakülteler', ortak: 'Ortak yerler', yeme: 'Yeme içme', idari: 'İdari birimler', enstitu: 'Enstitü ve araştırma', subu: 'SUBÜ (Uygulamalı Bilimler)', spor: 'Spor', ulasim: 'Duraklar', yurt: 'Yurtlar ve konutlar' };
 const kisit = (x, a, b) => Math.min(b, Math.max(a, x)), kar = (a, b, t) => a + (b - a) * t, yum = t => t * t * (3 - 2 * t);

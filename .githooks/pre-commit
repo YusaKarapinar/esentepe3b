@@ -1,0 +1,11 @@
+#!/bin/sh
+# ?v= numarasını günceller, veri denetimini çalıştırır.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+if ! git diff --quiet -- index.html; then
+  echo "index.html içinde eklenmemiş değişiklik var; git add ile ekle ya da geri al." >&2; exit 1
+fi
+once=$(git hash-object index.html)
+python3 araclar/surum.py
+[ "$once" = "$(git hash-object index.html)" ] || git add index.html
+python3 araclar/denetle.py

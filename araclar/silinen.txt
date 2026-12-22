@@ -1,0 +1,2 @@
+# Yayından bilerek kaldırılan yerler: kısa-ad|tarih|neden
+# Kısa ad paylaşılan linklerde geçer (?yer=...). Burada nedeni yazmadan silinen yer üretimi durdurur.
